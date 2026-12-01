@@ -18,10 +18,10 @@ jobs:
         run: |
           SDKM=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager | head -n 1)
           yes | "$SDKM" --licenses >/dev/null 2>&1 || true
-          "$SDKM" "platforms;android-35" "build-tools;35.0.0"
+          "$SDKM" "platforms;android-36" "build-tools;35.0.0"
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: '8.11.1'
       - name: Generate Keystore & Build Signed APK
         run: |
           keytool -genkeypair -v -keystore android-app/release.jks -alias mihbara -keyalg RSA -keysize 2048 -validity 10000 -storepass mihbara123 -keypass mihbara123 -dname "CN=Mihbara,O=Mihbara,C=IQ"
