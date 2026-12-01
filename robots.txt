@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wwwghlena9090-sketch.github.io/mihbara/sitemap.xml

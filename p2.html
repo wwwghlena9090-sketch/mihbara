@@ -1,0 +1,412 @@
+<body>
+
+<!-- ===== MAIN MENU / HOME VIEW ===== -->
+<section id="homeView" class="home-view">
+  <nav class="home-nav">
+    <div class="home-nav-inner">
+      <div class="home-brand">
+        <div class="brand-logo">م</div>
+        <div>
+          <div style="font-weight:800;font-size:16px;" data-i18n="appName">مِحْبَرَة برو</div>
+          <div style="font-size:11px;color:var(--text-muted);" data-i18n="appSub">منصة كتابة الأبحاث والملخصات للطلبة</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="pro-pill" id="homeProPill">🔒 <span data-i18n="proBtn">أدوات برو (2 ساعة)</span></button>
+        <button type="button" class="btn-ui" id="homeBtnImport" data-i18n="importBtn">📂 استيراد</button>
+        <button type="button" class="btn-ui" id="homeBtnLang">EN</button>
+        <button type="button" class="btn-ui" id="homeBtnTheme">🌙</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="home-container">
+    <div class="home-hero">
+      <div>
+        <h1 data-i18n="heroTitle">أهلاً بك في مساحة أبحاثك</h1>
+        <p data-i18n="heroSub">اكتب بالعربية والإنجليزية، أضف الصور وحرّكها بحرية، اكتب الكيمياء والرياضيات، وافتح أدوات برو مجاناً بالإعلانات!</p>
+      </div>
+      <button type="button" class="hero-resume-btn" id="btnResumeLast"><span>✍️</span> <span data-i18n="resumeLast">متابعة آخر بحث</span></button>
+    </div>
+
+    <div class="ad-banner-slot" id="homeAdSlot"></div>
+
+    <div>
+      <div class="section-title"><span data-i18n="startNewTitle">✨ بدء بحث جديد من قالب</span></div>
+      <div class="home-tpl-grid">
+        <button type="button" class="home-tpl-card" data-home-tpl="ar_research"><span class="home-tpl-icon">📑</span><span class="home-tpl-name" data-i18n="tplArName">بحث علمي عربي</span><span class="home-tpl-sub" data-i18n="tplArSub">غلاف، ملخص، مقدمة، نتائج</span></button>
+        <button type="button" class="home-tpl-card" data-home-tpl="en_essay"><span class="home-tpl-icon">📄</span><span class="home-tpl-name">English Essay</span><span class="home-tpl-sub" data-i18n="tplEnSub">Abstract, Intro, References</span></button>
+        <button type="button" class="home-tpl-card" data-home-tpl="study_notes"><span class="home-tpl-icon">📚</span><span class="home-tpl-name" data-i18n="tplNotesName">ملخص محاضرة</span><span class="home-tpl-sub" data-i18n="tplNotesSub">نقاط وملاحظات للمذاكرة</span></button>
+        <button type="button" class="home-tpl-card" data-home-tpl="blank"><span class="home-tpl-icon">📝</span><span class="home-tpl-name" data-i18n="tplBlankName">صفحة فارغة</span><span class="home-tpl-sub" data-i18n="tplBlankSub">ابدأ من الصفر بحرية</span></button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">
+        <span data-i18n="savedDocsTitle">📚 أبحاثي المحفوظة</span>
+        <input id="homeSearchInput" type="search" placeholder="ابحث عن بحث..." style="padding:7px 12px;border-radius:10px;border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-main);font-size:13px;min-width:210px;" />
+      </div>
+      <div id="homeDocsGrid" class="home-docs-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EDITOR VIEW ===== -->
+<div id="editorView" class="hidden">
+<header class="app-topbar">
+  <div class="topbar-row">
+    <div class="brand-group">
+      <button type="button" class="btn-home" id="btnHome" title="العودة للقائمة الرئيسية"><span>🏠</span> <span data-i18n="homeBtn">الرئيسية</span></button>
+      <div class="title-wrap">
+        <input id="docTitleBar" class="doc-title-input" type="text" value="بحث دراسي جديد" />
+        <div id="saveStatus" class="save-badge">● <span data-i18n="saved">تم الحفظ تلقائياً</span></div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="pro-pill" id="btnProStatus">🔒 <span data-i18n="proShort">برو</span></button>
+      <button type="button" class="btn-ui" id="btnDocs" data-i18n-title="myDocs" title="أبحاثي">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span class="btn-label-hide-sm" data-i18n="myDocs">أبحاثي</span>
+      </button>
+      <button type="button" class="btn-ui primary" id="btnExport" data-i18n-title="export" title="تصدير وحفظ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span data-i18n="export">تصدير</span>
+      </button>
+      <button type="button" class="btn-ui" id="btnLang">EN</button>
+      <button type="button" class="btn-ui" id="btnTheme"><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    </div>
+  </div>
+  <div class="ribbon-wrap">
+    <div class="ribbon" id="toolbar">
+      <button type="button" class="tool-btn" id="btnUndo" data-cmd="undo" data-i18n-title="undo">↶</button>
+      <button type="button" class="tool-btn" id="btnRedo" data-cmd="redo" data-i18n-title="redo">↷</button>
+      <div class="tool-sep"></div>
+      <select id="blockSelect" class="tool-select" data-i18n-title="blockStyle">
+        <option value="P" data-i18n="pNormal">فقرة عادية</option>
+        <option value="H1" data-i18n="pH1">عنوان H1</option>
+        <option value="H2" data-i18n="pH2">عنوان H2</option>
+        <option value="H3" data-i18n="pH3">عنوان H3</option>
+        <option value="BLOCKQUOTE" data-i18n="pQuote">اقتباس</option>
+        <option value="CALLOUT" data-i18n="pCallout">ملاحظة</option>
+        <option value="PRE" data-i18n="pCode">كود</option>
+      </select>
+      <select id="ribbonFontSelect" class="tool-select">
+        <option value="'Simplified Arabic','Noto Naskh Arabic','Traditional Arabic','Amiri',serif">Simplified Arabic</option>
+        <option value="'Cairo','Inter','Segoe UI',Tahoma,sans-serif">Cairo (عصري)</option>
+        <option value="'Amiri',Georgia,serif">Amiri (أكاديمي)</option>
+        <option value="Tahoma,Arial,sans-serif">Tahoma / Arial</option>
+      </select>
+      <button type="button" class="tool-btn" id="btnFontDec">A-</button>
+      <select id="fontSizeSelect" class="tool-select" style="width:54px;">
+        <option value="12">12</option><option value="14">14</option><option value="16">16</option>
+        <option value="17" selected>17</option><option value="18">18</option><option value="20">20</option>
+        <option value="22">22</option><option value="24">24</option><option value="28">28</option>
+        <option value="32">32</option><option value="36">36</option>
+      </select>
+      <button type="button" class="tool-btn" id="btnFontInc">A+</button>
+      <div class="tool-sep"></div>
+      <button type="button" class="tool-btn" id="btnBold" data-cmd="bold"><b>B</b></button>
+      <button type="button" class="tool-btn" id="btnItalic" data-cmd="italic"><i>I</i></button>
+      <button type="button" class="tool-btn" id="btnUnderline" data-cmd="underline"><u>U</u></button>
+      <button type="button" class="tool-btn" id="btnStrike" data-cmd="strikeThrough"><s>S</s></button>
+      <button type="button" class="tool-btn" id="btnSup" data-cmd="superscript">X²</button>
+      <button type="button" class="tool-btn" id="btnSub" data-cmd="subscript">X₂</button>
+      <button type="button" class="tool-btn" id="btnColors">🎨</button>
+      <div class="tool-sep"></div>
+      <button type="button" class="tool-btn active" id="btnDirAuto">Auto</button>
+      <button type="button" class="tool-btn" id="btnDirRtl">RTL</button>
+      <button type="button" class="tool-btn" id="btnDirLtr">LTR</button>
+      <button type="button" class="tool-btn" id="btnInlineBidi">EN↔ع</button>
+      <div class="tool-sep"></div>
+      <button type="button" class="tool-btn" id="btnAlignRight" data-cmd="justifyRight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="5" y1="18" x2="21" y2="18"/></svg></button>
+      <button type="button" class="tool-btn" id="btnAlignCenter" data-cmd="justifyCenter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button>
+      <button type="button" class="tool-btn" id="btnAlignLeft" data-cmd="justifyLeft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="19" y2="18"/></svg></button>
+      <button type="button" class="tool-btn" id="btnAlignJustify" data-cmd="justifyFull"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <button type="button" class="tool-btn" id="btnBulletList" data-cmd="insertUnorderedList">•≡</button>
+      <button type="button" class="tool-btn" id="btnNumberList" data-cmd="insertOrderedList">1≡</button>
+      <button type="button" class="tool-btn" id="btnDivider">—</button>
+      <button type="button" class="tool-btn" id="btnClearFmt" data-cmd="removeFormat">✕</button>
+    </div>
+    <!-- VISIBLE INSERT + PRO BAR -->
+    <div class="insert-bar" id="insertBar">
+      <button type="button" class="insert-chip img" id="btnInsertImage">🖼️ <span data-i18n="imgBtn">إضافة صورة</span></button>
+      <button type="button" class="insert-chip math" id="btnFormula">⚗️ <span data-i18n="mathBtn">معادلة</span></button>
+      <button type="button" class="insert-chip" id="btnSymbols">Ω <span data-i18n="symBtn">رموز</span></button>
+      <button type="button" class="insert-chip" id="btnTable">▦ <span data-i18n="tblBtn">جدول</span></button>
+      <button type="button" class="insert-chip" id="btnPageNums">🔢 <span data-i18n="pageNumsBtn">الترقيم</span></button>
+      <button type="button" class="insert-chip" id="btnPageBreak">⤓ <span data-i18n="pageBreakShort">صفحة</span></button>
+      <button type="button" class="insert-chip pro" id="btnProCitations">👑 <span data-i18n="proCite">المراجع APA</span></button>
+      <button type="button" class="insert-chip pro" id="btnProToc">👑 <span data-i18n="proToc">الفهرس والتدقيق</span></button>
+      <button type="button" class="insert-chip pro" id="btnProDesign">👑 <span data-i18n="proDesign">الشعار والغلاف</span></button>
+      <button type="button" class="insert-chip pro" id="btnProFlashcards">👑 <span data-i18n="proFlash">بطاقات الامتحان</span></button>
+      <button type="button" class="insert-chip pro" id="btnProLock">👑 <span data-i18n="proLock">قفل البحث</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="ad-banner-slot" id="editorAdSlot"></div>
+
+<main class="workspace">
+  <article class="paper-sheet" id="paperSheet">
+    <div id="pageGuidesLayer"></div>
+    <div class="paper-watermark" id="paperWatermark"></div>
+    <section class="cover-card" id="paperCoverCard">
+      <div class="cover-logo-wrap hidden" id="coverLogoWrap"><img id="coverLogoImg" alt="Logo" /></div>
+      <div class="cover-top-grid">
+        <div class="cover-field full" style="grid-column:1/-1;"><label data-i18n="lblTitle">عنوان البحث / الدراسة</label><input type="text" id="metaTitle" placeholder="عنوان البحث..." /></div>
+        <div class="cover-field"><label data-i18n="lblUni">الجامعة / الكلية</label><input type="text" id="metaUniversity" /></div>
+        <div class="cover-field"><label data-i18n="lblAuthor">اسم الطالب / الباحث</label><input type="text" id="metaAuthor" /></div>
+        <div class="cover-field"><label data-i18n="lblCourse">المادة / المشرف</label><input type="text" id="metaCourse" /></div>
+        <div class="cover-field"><label data-i18n="lblDate">التاريخ</label><input type="text" id="metaDate" /></div>
+      </div>
+    </section>
+    <div id="editor" contenteditable="true" spellcheck="true" dir="auto"></div>
+    <div id="imgOverlay">
+      <div class="img-move-pill" id="imgMoveHandle" data-i18n="dragMove">✥ اسحب للتحريك</div>
+      <div class="img-handle nw" data-corner="nw"></div><div class="img-handle ne" data-corner="ne"></div>
+      <div class="img-handle sw" data-corner="sw"></div><div class="img-handle se" data-corner="se"></div>
+      <div class="img-size-badge" id="imgSizeBadge">75%</div>
+    </div>
+  </article>
+</main>
+
+<div class="floating-inspector" id="imageInspector">
+  <button type="button" class="insp-btn" id="imgFreeToggle" data-i18n="freeMove">تحريك حر 📍</button>
+  <button type="button" class="insp-btn" id="imgMoveUp" data-i18n="moveUp">⬆️ أعلى</button>
+  <button type="button" class="insp-btn" id="imgMoveDown" data-i18n="moveDown">⬇️ أسفل</button>
+  <div class="tool-sep"></div>
+  <button type="button" class="insp-btn" data-img-align="align-center" data-i18n="alignC">وسط</button>
+  <button type="button" class="insp-btn" data-img-align="wrap-right" data-i18n="wrapR">التفاف يمين</button>
+  <button type="button" class="insp-btn" data-img-align="wrap-left" data-i18n="wrapL">التفاف يسار</button>
+  <div class="tool-sep"></div>
+  <button type="button" class="insp-btn" id="imgFocusCaption" data-i18n="caption">وصف</button>
+  <button type="button" class="insp-btn danger" id="imgDelete" data-i18n="delete">حذف</button>
+</div>
+
+<div class="floating-inspector" id="tableInspector">
+  <button type="button" class="insp-btn" id="tblAddRow" data-i18n="addRow">+ صف</button>
+  <button type="button" class="insp-btn" id="tblAddCol" data-i18n="addCol">+ عمود</button>
+  <button type="button" class="insp-btn" id="tblDelRow" data-i18n="delRow">- صف</button>
+  <button type="button" class="insp-btn" id="tblDelCol" data-i18n="delCol">- عمود</button>
+  <button type="button" class="insp-btn danger" id="tblDelTable" data-i18n="delTbl">حذف الجدول</button>
+</div>
+
+<footer class="status-bar">
+  <div class="status-inner">
+    <div class="stats-group">
+      <span><strong id="statWords">0</strong> <span data-i18n="words">كلمة</span></span>
+      <span><strong id="statChars">0</strong> <span data-i18n="chars">حرف</span></span>
+      <span><strong id="statImages">0</strong> <span data-i18n="images">صورة</span></span>
+      <span>~<strong id="statPages">1</strong> <span data-i18n="pages">صفحة</span></span>
+    </div>
+    <div class="status-controls">
+      <button type="button" class="mini-chip" id="toggleCoverChip" data-i18n="toggleCover">ترويسة البحث ✓</button>
+      <button type="button" class="mini-chip" id="statusPageNumsBtn" data-i18n="pageNumsChip">🔢 ترقيم: مفعّل</button>
+    </div>
+  </div>
+</footer>
+</div><!-- end #editorView -->
+
+<input type="file" id="imageFileInput" accept="image/*" multiple hidden />
+<input type="file" id="logoFileInput" accept="image/*" hidden />
+<input type="file" id="importFileInput" accept=".json,.html,.htm,.md,.txt" hidden />
+
+<div class="popover" id="colorPopover">
+  <div style="font-size:12px;font-weight:700;" data-i18n="textColor">لون النص</div><div class="swatch-grid" id="foreSwatches"></div>
+  <div style="font-size:12px;font-weight:700;margin-top:10px;" data-i18n="hiliteColor">لون التظليل</div><div class="swatch-grid" id="hiliteSwatches"></div>
+</div>
+<div class="popover" id="tablePopover">
+  <div style="font-size:12px;font-weight:700;margin-bottom:8px;" data-i18n="tblInsertTitle">إدراج جدول</div>
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+    <label style="font-size:12px;"><span data-i18n="rows">صفوف</span>:<input id="tblRowsInput" type="number" min="1" max="20" value="3" style="width:52px;padding:4px;border-radius:6px;border:1px solid var(--border-color);background:var(--bg-surface-2);color:var(--text-main);" /></label>
+    <label style="font-size:12px;"><span data-i18n="cols">أعمدة</span>:<input id="tblColsInput" type="number" min="1" max="10" value="3" style="width:52px;padding:4px;border-radius:6px;border:1px solid var(--border-color);background:var(--bg-surface-2);color:var(--text-main);" /></label>
+  </div>
+  <button type="button" class="btn-ui primary" id="btnConfirmTable" style="width:100%;" data-i18n="insert">إدراج</button>
+</div>
+<div class="symbol-dock" id="symbolDock">
+  <div class="dock-header">
+    <div class="dock-tabs">
+      <button type="button" class="dock-tab active" data-sym-cat="math" data-i18n="catMath">رياضيات ومنطق</button>
+      <button type="button" class="dock-tab" data-sym-cat="greek" data-i18n="catGreek">يونانية وفيزياء</button>
+      <button type="button" class="dock-tab" data-sym-cat="chem" data-i18n="catChem">كيمياء وأسهم</button>
+      <button type="button" class="dock-tab" data-sym-cat="acad" data-i18n="catAcad">أكاديمية</button>
+    </div>
+    <button type="button" class="close-x" id="closeSymbolDock">✕</button>
+  </div>
+  <div class="symbol-grid" id="symbolGrid"></div>
+</div>
+
+<!-- ===== MODALS (MATH, PAGE #, AD UNLOCK, 5 PRO TOOLS, EXPORT) ===== -->
+<div class="backdrop" id="mathModal"><div class="modal-card">
+  <div class="modal-head"><span data-i18n="mathModalTitle">منشئ المعادلات الكيميائية والرياضية</span><button type="button" class="close-x" onclick="closeModal('mathModal')">✕</button></div>
+  <div class="modal-body">
+    <div class="eq-mode-tabs"><button type="button" class="eq-mode-btn active" id="tabChemMode" data-i18n="chemModeTab">⚗️ كيمياء (سهل وذكي)</button><button type="button" class="eq-mode-btn" id="tabMathMode" data-i18n="mathModeTab">🧮 رياضيات (أزرار جاهزة)</button></div>
+    <div id="chemHint" style="font-size:12px;color:var(--success);font-weight:600;" data-i18n="chemHintTxt"></div>
+    <div class="eq-keypad" id="eqKeypad"></div>
+    <textarea id="mathLatexInput" rows="3" dir="ltr" class="field-inp" style="font-family:'JetBrains Mono',monospace;"></textarea>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;"><input type="checkbox" id="mathDisplayMode" /><span data-i18n="mathCenter">معادلة مستقلة في المنتصف</span></label>
+    <div class="math-preview-box" id="mathPreviewBox"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-ui" onclick="closeModal('mathModal')" data-i18n="cancel">إلغاء</button><button type="button" class="btn-ui" id="btnInsertChemText" style="border-color:var(--success);color:var(--success);" data-i18n="insertChemTxt">إدراج كنص كيميائي مرن</button><button type="button" class="btn-ui primary" id="mathInsertBtn" data-i18n="insertMath">إدراج كمعادلة</button></div>
+  </div>
+</div></div>
+
+<div class="backdrop" id="pageNumModal"><div class="modal-card">
+  <div class="modal-head"><span data-i18n="pgModalTitle">🔢 نظام ترقيم الصفحات الآلي</span><button type="button" class="close-x" onclick="closeModal('pageNumModal')">✕</button></div>
+  <div class="modal-body">
+    <label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;cursor:pointer;"><input type="checkbox" id="pgNumEnabled" checked /><span data-i18n="pgEnableLbl">تفعيل الترقيم الآلي للصفحات</span></label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div><label style="font-size:12px;font-weight:700;" data-i18n="pgStyleLbl">شكل الأرقام:</label><select id="pgNumStyle" class="tool-select" style="width:100%;margin-top:4px;"><option value="ar">١، ٢، ٣</option><option value="en">1, 2, 3</option><option value="ar_of">صفحة ١ من ٥</option><option value="en_of">Page 1 of 5</option></select></div>
+      <div><label style="font-size:12px;font-weight:700;" data-i18n="pgPosLbl">مكان الرقم:</label><select id="pgNumPos" class="tool-select" style="width:100%;margin-top:4px;"><option value="bc" data-i18n="posBC">أسفل الوسط</option><option value="br" data-i18n="posBR">أسفل اليمين</option><option value="bl" data-i18n="posBL">أسفل اليسار</option><option value="tc" data-i18n="posTC">أعلى الوسط</option></select></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;">
+      <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;cursor:pointer;"><input type="checkbox" id="pgSkipFirst" /><span data-i18n="pgSkip1">تخطي الصفحة الأولى</span></label>
+      <select id="pgRenumberMode" class="tool-select" style="width:100%;"><option value="visible" data-i18n="pgCountVisible">ابدأ العد من 1 للمرقّمة</option><option value="physical" data-i18n="pgCountPhys">احتفظ بالترقيم التسلسلي</option></select>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <span style="font-size:12.5px;font-weight:700;" data-i18n="pgPickPages">اختر الصفحات التي تريد ترقيمها:</span>
+      <div style="display:flex;gap:5px;"><button type="button" class="mini-chip" id="pgAllOn" data-i18n="allOn">الكل ✓</button><button type="button" class="mini-chip" id="pgAllOff" data-i18n="allOff">بلا ✕</button></div>
+    </div>
+    <div class="pg-chip-grid" id="pgChipsGrid"></div>
+    <div style="font-size:11.5px;color:var(--text-muted);background:var(--bg-surface-2);padding:8px 10px;border-radius:8px;" data-i18n="pgExportNote"></div>
+  </div>
+</div></div>
+
+<!-- REWARDED AD 2-HOUR UNLOCK MODAL -->
+<div class="backdrop" id="adUnlockModal"><div class="modal-card">
+  <div class="modal-head"><span>👑 <span data-i18n="adModalTitle">افتح المميزات الاحترافية مجاناً لمدة ساعتين</span></span><button type="button" class="close-x" onclick="closeModal('adUnlockModal')">✕</button></div>
+  <div class="modal-body">
+    <div style="font-size:13px;color:var(--text-muted);" data-i18n="adModalSub">شاهد إعلاناً قصيراً لفتح جميع أدوات برو التالية مجاناً لمدة 02:00:00:</div>
+    <div class="pro-perk">📚 <span data-i18n="perk1">صانع المراجع والاقتباسات التلقائي (APA / IEEE / MLA)</span></div>
+    <div class="pro-perk">📑 <span data-i18n="perk2">فهرس المحتويات التلقائي + المدقق الأكاديمي الذكي</span></div>
+    <div class="pro-perk">🏛️ <span data-i18n="perk3">إضافة شعار الجامعة + أغلفة فاخرة + العلامة المائية</span></div>
+    <div class="pro-perk">🎴 <span data-i18n="perk4">مولّد بطاقات المذاكرة والأسئلة الامتحانية (Flashcards)</span></div>
+    <div class="pro-perk">🔐 <span data-i18n="perk5">قفل وحماية ملف البحث بكلمة مرور</span></div>
+    <div id="adCountdownArea" class="hidden" style="display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:10px;background:var(--bg-surface-2);border:1px solid var(--border-color);">
+      <div id="adModalSlot" style="font-size:12px;text-align:center;color:var(--text-muted);"></div>
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:13px;"><span data-i18n="adWaitLbl">جاري عرض الإعلان...</span><span id="adSecLeft">8s</span></div>
+      <div class="ad-progress-bar"><div class="ad-progress-fill" id="adProgressFill"></div></div>
+    </div>
+    <button type="button" class="btn-ui primary" id="btnWatchAdUnlock" style="height:44px;font-size:14.5px;background:linear-gradient(135deg,#d97706,#2563eb);border:none;">🎬 <span data-i18n="watchAdBtn">شاهد إعلان وافتح ساعتين مجاناً</span></button>
+    <button type="button" class="mini-chip hidden" id="btnOwnerDevToggle" style="align-self:center;margin-top:2px;">🧪 اختبار المالك (localhost فقط): فتح/قفل فوري</button>
+  </div>
+</div></div>
+
+<!-- PRO 1: CITATION BUILDER -->
+<div class="backdrop" id="citeModal"><div class="modal-card">
+  <div class="modal-head"><span>📚 <span data-i18n="citeTitle">صانع المراجع والاقتباسات (APA / IEEE / MLA)</span></span><button type="button" class="close-x" onclick="closeModal('citeModal')">✕</button></div>
+  <div class="modal-body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <select id="citeStyle" class="tool-select"><option value="APA">APA (7th)</option><option value="IEEE">IEEE [1]</option><option value="MLA">MLA</option></select>
+      <input id="citeYear" class="field-inp" placeholder="السنة (مثال: 2026)" />
+    </div>
+    <input id="citeAuthor" class="field-inp" placeholder="اسم المؤلف / الباحث (مثال: د. أحمد علي)" />
+    <input id="citeBookTitle" class="field-inp" placeholder="عنوان الكتاب أو البحث العلمي" />
+    <input id="citePublisher" class="field-inp" placeholder="دار النشر / المجلة العلمية / الرابط (اختياري)" />
+    <button type="button" class="btn-ui primary" id="btnInsertCite" data-i18n="insertCiteBtn">إدراج الاستشهاد + تحديث قائمة المصادر</button>
+    <div style="font-size:12px;font-weight:700;color:var(--text-muted);" data-i18n="savedCitesLbl">المراجع المضافة في هذا البحث:</div>
+    <div id="citeListBox" style="max-height:130px;overflow-y:auto;font-size:12.5px;display:flex;flex-direction:column;gap:5px;"></div>
+  </div>
+</div></div>
+
+<!-- PRO 2: AUTO TOC & ACADEMIC POLISH -->
+<div class="backdrop" id="tocModal"><div class="modal-card">
+  <div class="modal-head"><span>📑 <span data-i18n="tocTitle">الفهرس التلقائي والمدقق الأكاديمي</span></span><button type="button" class="close-x" onclick="closeModal('tocModal')">✕</button></div>
+  <div class="modal-body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <button type="button" class="btn-ui primary" id="btnGenToc" data-i18n="genTocBtn">📑 إنشاء الفهرس في البداية</button>
+      <button type="button" class="btn-ui" id="btnAutoPolish" style="border-color:var(--success);color:var(--success);" data-i18n="polishBtn">✨ تنظيف وتنسيق النصوص</button>
+    </div>
+    <div style="font-size:12.5px;font-weight:700;" data-i18n="auditTitle">فحص هيكل البحث الأكاديمي:</div>
+    <div id="auditBox" style="display:flex;flex-direction:column;gap:6px;font-size:13px;"></div>
+  </div>
+</div></div>
+
+<!-- PRO 3: LOGO, COVER STYLES & WATERMARK -->
+<div class="backdrop" id="designModal"><div class="modal-card">
+  <div class="modal-head"><span>🏛️ <span data-i18n="designTitle">شعار الجامعة والأغلفة والعلامة المائية</span></span><button type="button" class="close-x" onclick="closeModal('designModal')">✕</button></div>
+  <div class="modal-body">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <button type="button" class="btn-ui primary" id="btnUploadLogo" data-i18n="uploadLogoBtn">🏛️ رفع شعار الجامعة / الكلية</button>
+      <button type="button" class="btn-ui" id="btnRemoveLogo" data-i18n="removeLogoBtn">حذف الشعار</button>
+    </div>
+    <div><label style="font-size:12px;font-weight:700;" data-i18n="coverStyleLbl">تصميم غلاف البحث:</label>
+      <select id="coverStyleSelect" class="tool-select" style="width:100%;margin-top:4px;">
+        <option value="default" data-i18n="covDefault">عادي بسيط</option>
+        <option value="style-royal" data-i18n="covRoyal">إطار ملكي أزرق فاخر</option>
+        <option value="style-gold" data-i18n="covGold">إطار ذهبي جامعي</option>
+      </select>
+    </div>
+    <div><label style="font-size:12px;font-weight:700;" data-i18n="wmLbl">العلامة المائية على الورقة (اختياري):</label>
+      <input id="watermarkInput" class="field-inp" style="margin-top:4px;" placeholder="مثال: مسودة بحث - اسم الطالب" />
+    </div>
+    <button type="button" class="btn-ui primary" onclick="closeModal('designModal')" data-i18n="doneBtn">تم ✓</button>
+  </div>
+</div></div>
+
+<!-- PRO 4: FLASHCARDS -->
+<div class="backdrop" id="flashcardsModal"><div class="modal-card">
+  <div class="modal-head"><span>🎴 <span data-i18n="flashTitle">بطاقات المذاكرة للامتحان (Flashcards)</span></span><button type="button" class="close-x" onclick="closeModal('flashcardsModal')">✕</button></div>
+  <div class="modal-body">
+    <div class="flashcard-stage" id="flashcardStage">
+      <div id="fcSideBadge" style="font-size:11px;font-weight:700;color:var(--accent);">السؤال</div>
+      <div id="fcText" style="font-size:17px;font-weight:700;"></div>
+      <div style="font-size:11px;color:var(--text-muted);" data-i18n="tapFlip">اضغط لقلب البطاقة</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <button type="button" class="btn-ui" id="fcPrev">◀</button>
+      <span id="fcCounter" style="font-size:13px;font-weight:700;">0 / 0</span>
+      <button type="button" class="btn-ui" id="fcNext">▶</button>
+    </div>
+    <div style="border-top:1px solid var(--border-color);padding-top:10px;display:flex;flex-direction:column;gap:6px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:12px;font-weight:700;" data-i18n="addCardLbl">إضافة بطاقة جديدة:</span>
+        <button type="button" class="mini-chip" id="btnAutoCards" data-i18n="autoCardsBtn">⚡ استخراج من البحث</button>
+      </div>
+      <input id="fcNewQ" class="field-inp" placeholder="السؤال / المصطلح..." />
+      <input id="fcNewA" class="field-inp" placeholder="الإجابة / التعريف..." />
+      <button type="button" class="btn-ui primary" id="btnAddFlashcard" data-i18n="addCardBtn">+ إضافة بطاقة</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- PRO 5: PASSWORD LOCK BACKUP -->
+<div class="backdrop" id="lockModal"><div class="modal-card" style="width:min(420px,100%);">
+  <div class="modal-head"><span>🔐 <span data-i18n="lockTitle">حفظ نسخة بحث محمية بكلمة مرور</span></span><button type="button" class="close-x" onclick="closeModal('lockModal')">✕</button></div>
+  <div class="modal-body">
+    <div style="font-size:13px;color:var(--text-muted);" data-i18n="lockDesc">سيتم تشفير ملف البحث بكلمة مرور بحيث لا يستطيع أحد فتحه عند استيراده إلا بكلمة السر.</div>
+    <input id="lockPassInput" type="password" class="field-inp" placeholder="اكتب كلمة المرور..." />
+    <button type="button" class="btn-ui primary" id="btnExportLocked" data-i18n="exportLockedBtn">🔐 تصدير ملف محمي (.mihbara.json)</button>
+  </div>
+</div></div>
+
+<div class="backdrop" id="exportModal"><div class="modal-card" style="width:min(640px,100%);">
+  <div class="modal-head"><span data-i18n="exportModalTitle">حفظ وتصدير البحث</span><button type="button" class="close-x" onclick="closeModal('exportModal')">✕</button></div>
+  <div class="modal-body"><div class="export-grid">
+    <button type="button" class="export-card" id="expDirectPdf"><div class="exp-title">⬇️ <span data-i18n="expPdfDirect">تنزيل PDF مباشر (.pdf)</span> <span class="exp-badge" data-i18n="recommended">موصى به</span></div><div class="exp-desc" data-i18n="expPdfDirectDesc">تنزيل فوري مع الترقيم والخط العربي.</div></button>
+    <button type="button" class="export-card" id="expNativePdf"><div class="exp-title">📄 <span data-i18n="expPdfNative">PDF للطباعة</span></div><div class="exp-desc" data-i18n="expPdfNativeDesc">طباعة/حفظ كـ PDF بنصوص واضحة.</div></button>
+    <button type="button" class="export-card" id="expDocx"><div class="exp-title">📘 <span data-i18n="expWord">مستند Word (.docx)</span></div><div class="exp-desc" data-i18n="expWordDesc">مع Simplified Arabic والصور والترقيم.</div></button>
+    <button type="button" class="export-card" id="expHtml"><div class="exp-title">🌐 <span data-i18n="expHtml">صفحة ويب (.html)</span></div><div class="exp-desc" data-i18n="expHtmlDesc">ملف واحد يعمل بدون إنترنت.</div></button>
+    <button type="button" class="export-card" id="expMd"><div class="exp-title">📝 <span data-i18n="expMd">Markdown (.md)</span></div><div class="exp-desc" data-i18n="expMdDesc">لـ Notion وObsidian.</div></button>
+    <button type="button" class="export-card" id="expJson"><div class="exp-title">💾 <span data-i18n="expJson">نسخة مشاركة (.json)</span></div><div class="exp-desc" data-i18n="expJsonDesc">لمشاركة المسودة مع زملائك.</div></button>
+  </div></div>
+</div></div>
+
+<div class="drawer-backdrop" id="docsBackdrop"></div>
+<aside class="drawer-panel" id="docsDrawer">
+  <div class="modal-head"><span data-i18n="myDocs">أبحاثي المحفوظة</span><button type="button" class="close-x" id="closeDocsDrawer">✕</button></div>
+  <div style="padding:12px;border-bottom:1px solid var(--border-color);">
+    <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:6px;" data-i18n="newFromTpl">قالب جديد:</div>
+    <div class="tpl-grid">
+      <button type="button" class="tpl-btn" data-tpl="ar_research" data-i18n="tplAr">📑 بحث علمي عربي</button>
+      <button type="button" class="tpl-btn" data-tpl="en_essay" data-i18n="tplEn">📄 English Essay</button>
+      <button type="button" class="tpl-btn" data-tpl="study_notes" data-i18n="tplNotes">📚 ملخص دراسي</button>
+      <button type="button" class="tpl-btn" data-tpl="blank" data-i18n="tplBlank">📝 صفحة فارغة</button>
+    </div>
+    <div style="display:flex;gap:6px;"><input id="docsSearchInput" type="search" placeholder="بحث..." class="field-inp" style="padding:6px 9px;" /><button type="button" class="btn-ui" id="btnImportFile" data-i18n="importBtn">استيراد</button></div>
+  </div>
+  <div id="docsList" style="flex:1;overflow-y:auto;padding:12px;"></div>
+</aside>
+
+<div class="backdrop" id="busyModal" style="z-index:250;"><div class="modal-card" style="width:min(340px,90vw);padding:24px;text-align:center;gap:10px;"><div style="font-size:28px;">⏳</div><div id="busyText" style="font-weight:700;font-size:15px;">...</div></div></div>
+<div class="toast" id="toast"></div>
+<div id="printArea"></div>

@@ -4,6 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0" />
 <title>مِحْبَرَة برو | Mihbara Pro</title>
+<meta name="description" content="مِحْبَرَة برو - منصة كتابة الأبحاث الجامعية والملخصات بالعربية والإنجليزية، دعم الكيمياء والرياضيات، الصور، والتصدير إلى PDF و Word." />
+<meta name="keywords" content="محبرة برو, Mihbara Pro, كتابة أبحاث, محرر نصوص عربي, PDF, Word, معادلات كيميائية, طلاب" />
+<meta property="og:title" content="مِحْبَرَة برو | Mihbara Pro" />
+<meta property="og:description" content="استوديو كتابة الأبحاث الجامعية للطلبة بالعربية والإنجليزية مع التصدير إلى PDF و Word." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://wwwghlena9090-sketch.github.io/mihbara/" />
 <link rel="icon" href="icon-192.png" />
 <link rel="manifest" href="manifest.json" />
 <meta name="theme-color" content="#2563eb" />
@@ -294,10 +300,10 @@ html[dir="ltr"] .drawer-panel{transform:translateX(-105%)}.drawer-panel.show{tra
 <div class="toast" id="toast"></div><div id="printArea"></div>
 
 <script>
-const AD_CONFIG={unlockHours:2,adWaitSeconds:8,directLinkUrl:'',bannerHtml:''};
+const AD_CONFIG={unlockHours:1,adWaitSeconds:8,directLinkUrl:'',bannerHtml:'',apkUrl:'https://github.com/wwwghlena9090-sketch/mihbara/releases/latest/download/mihbara.apk'};
 const I18N={
-  ar:{appName:'مِحْبَرَة برو',appSub:'منصة الأبحاث والملخصات للطلبة',proBtn:'أدوات برو (2 ساعة)',proShort:'برو',importBtn:'📂 استيراد',heroTitle:'أهلاً بك في مساحة أبحاثك',heroSub:'اكتب بالعربية والإنجليزية، أضف الصور وحرّكها بحرية، اكتب الكيمياء والرياضيات، وافتح أدوات برو بالإعلانات!',apkBtn:'تحميل للأندرويد (APK)',resumeLast:'متابعة آخر بحث',startNewTitle:'✨ بدء بحث جديد',tplArName:'بحث علمي عربي',tplArSub:'غلاف، ملخص، نتائج',tplNotesName:'ملخص محاضرة',tplNotesSub:'نقاط وملاحظات',tplBlankName:'صفحة فارغة',tplBlankSub:'ابدأ من الصفر',savedDocsTitle:'📚 أبحاثي المحفوظة',openDoc:'فتح وتعديل',emptyDocs:'لا توجد أبحاث.',homeBtn:'الرئيسية',saved:'تم الحفظ',saving:'يحفظ...',myDocs:'أبحاثي',export:'تصدير',pNormal:'فقرة عادية',pH1:'عنوان H1',pH2:'عنوان H2',pH3:'عنوان H3',pQuote:'اقتباس',pCallout:'ملاحظة',pCode:'كود',imgBtn:'إضافة صورة',mathBtn:'معادلة',symBtn:'رموز',tblBtn:'جدول',pageNumsBtn:'الترقيم',pageBreakShort:'صفحة',proCite:'المراجع APA',proToc:'الفهرس والتدقيق',proDesign:'الشعار والغلاف',proFlash:'بطاقات الامتحان',proLock:'قفل البحث',lblTitle:'عنوان البحث',lblUni:'الجامعة / الكلية',lblAuthor:'اسم الطالب',lblCourse:'المادة / المشرف',lblDate:'التاريخ',dragMove:'✥ اسحب للتحريك',freeMove:'تحريك حر 📍',freeMoveOn:'تحريك حر ✓',alignC:'وسط',wrapR:'التفاف يمين',wrapL:'التفاف يسار',caption:'وصف',delete:'حذف',textColor:'لون النص',hiliteColor:'التظليل',tblInsertTitle:'إدراج جدول',insert:'إدراج',catMath:'رياضيات',catGreek:'يونانية',catChem:'كيمياء',catAcad:'أكاديمية',words:'كلمة',chars:'حرف',images:'صورة',pages:'صفحة',mathModalTitle:'منشئ الكيمياء والرياضيات',chemModeTab:'⚗️ كيمياء (سهل)',mathModeTab:'🧮 رياضيات',chemHintTxt:'اكتب مثل: 2H2 + O2 -> 2H2O أو Fe^2+ + 2OH^- <-> Fe(OH)2',mathHintTxt:'اضغط على الأزرار لكتابة الكسور والجذور:',mathCenter:'معادلة مستقلة بالمنتصف',cancel:'إلغاء',insertChemTxt:'نص كيميائي مرن',insertMath:'إدراج معادلة',pgModalTitle:'🔢 ترقيم الصفحات الآلي',pgEnableLbl:'تفعيل الترقيم',posBC:'أسفل الوسط',posBR:'أسفل اليمين',posBL:'أسفل اليسار',posTC:'أعلى الوسط',pgSkip1:'تخطي صفحة 1',pgCountVisible:'ابدأ العد من 1',pgCountPhys:'تسلسلي فعلي',pgPickPages:'اختر الصفحات:',adModalTitle:'افتح أدوات برو مجاناً لساعتين',adModalSub:'شاهد إعلاناً قصيراً لفتح الأدوات الاحترافية ساعتين مجاناً:',perk1:'المراجع والاقتباسات (APA / IEEE / MLA)',perk2:'الفهرس التلقائي + المدقق الأكاديمي',perk3:'شعار الجامعة + صفحة غلاف فاخرة + علامة مائية',perk4:'بطاقات المذاكرة للامتحان',perk5:'قفل وحماية البحث بكلمة مرور',adWaitLbl:'جاري عرض الإعلان...',watchAdBtn:'شاهد إعلان وافتح ساعتين مجاناً',citeTitle:'صانع المراجع والاقتباسات',fillSample:'⚡ تعبئة مثال',insertCiteBtn:'✓ إدراج الاستشهاد وقائمة المراجع',tocTitle:'الفهرس التلقائي والمدقق',genTocBtn:'📑 إنشاء الفهرس بالأعلى',polishBtn:'✨ تنظيف وتنسيق البحث',designTitle:'الشعار والغلاف والعلامة المائية',uploadLogoBtn:'🏛️ رفع شعار الجامعة',removeLogoBtn:'حذف الشعار',covDefault:'غلاف عادي',covRoyal:'إطار ملكي أزرق فاخر',covGold:'إطار ذهبي جامعي فاخر',covFullLbl:'اجعل الغلاف صفحة مستقلة كاملة (للطباعة)',doneBtn:'تطبيق وإغلاق ✓',flashTitle:'بطاقات المذاكرة للامتحان',tapFlip:'اضغط لقلب البطاقة',addCardLbl:'إضافة بطاقة:',autoCardsBtn:'⚡ استخراج ذكي من البحث',addCardBtn:'+ إضافة بطاقة',lockTitle:'قفل وحماية البحث بكلمة مرور',lockNowBtn:'🔒 قفل البحث الآن (لا يفتح ولا يتعدل بدون كلمة سر)',removeLockBtn:'🔓 إزالة القفل نهائياً',exportLockedBtn:'💾 تصدير ملف مشروع مشفّر (.locked.mihbara.json)',exportLockedHtmlBtn:'🌐 تصدير صفحة ويب مقفولة بكلمة مرور (.html)',lockedTitle:'هذا البحث محمي بكلمة مرور',lockedSub:'أدخل كلمة المرور لعرض البحث والتعديل عليه',unlockBtn:'🔓 فتح البحث',exportModalTitle:'حفظ وتصدير البحث',expPdfDirect:'تنزيل PDF مباشر',expPdfDirectDesc:'تنزيل فوري مع الترقيم والغلاف.',expPdfNative:'PDF للطباعة',expPdfNativeDesc:'طباعة بنصوص واضحة.',expWord:'Word (.docx)',expWordDesc:'مع Simplified Arabic والصور.',expHtml:'صفحة ويب (.html)',expHtmlDesc:'تعمل بدون إنترنت.',expMd:'Markdown (.md)',expJson:'نسخة مشاركة (.json)',expJsonDesc:'تُشفّر تلقائياً إذا كان البحث مقفولاً.',figPlaceholder:'اكتب وصف الشكل...',pageBreakLabel:'فاصل صفحة',calloutDefault:'💡 ملاحظة هامة: اكتب فكرة رئيسية هنا.',adSlotHint:'📢 مساحة إعلانية جاهزة — شاهد إعلاناً لفتح أدوات برو ساعتين مجاناً!',toastProUnlocked:'🎉 تم فتح جميع أدوات برو لمدة ساعتين!'},
-  en:{appName:'Mihbara Pro',appSub:'Academic Research Studio',proBtn:'Pro Tools (2h)',proShort:'Pro',importBtn:'📂 Import',heroTitle:'Welcome to Your Research Space',heroSub:'Write in Arabic & English, move images anywhere, Chemistry & Math, unlock Pro tools free via ads!',apkBtn:'Download Android (APK)',resumeLast:'Continue Last Research',startNewTitle:'✨ Start New',tplArName:'Arabic Research',tplArSub:'Cover, Abstract, Results',tplNotesName:'Lecture Notes',tplNotesSub:'Study highlights',tplBlankName:'Blank Page',tplBlankSub:'Start clean',savedDocsTitle:'📚 Saved Documents',openDoc:'Open & Edit',emptyDocs:'No documents found.',homeBtn:'Home',saved:'Saved',saving:'Saving...',myDocs:'My Docs',export:'Export',pNormal:'Paragraph',pH1:'Heading 1',pH2:'Heading 2',pH3:'Heading 3',pQuote:'Quote',pCallout:'Callout',pCode:'Code',imgBtn:'Add Image',mathBtn:'Formula',symBtn:'Symbols',tblBtn:'Table',pageNumsBtn:'Page #',pageBreakShort:'Page',proCite:'APA Citations',proToc:'Auto TOC & Polish',proDesign:'Logo & Cover',proFlash:'Flashcards',proLock:'Lock File',lblTitle:'Research Title',lblUni:'University / College',lblAuthor:'Student Name',lblCourse:'Course / Supervisor',lblDate:'Date',dragMove:'✥ Drag',freeMove:'Free Move 📍',freeMoveOn:'Free Move ✓',alignC:'Center',wrapR:'Wrap R',wrapL:'Wrap L',caption:'Caption',delete:'Delete',textColor:'Text Color',hiliteColor:'Highlight',tblInsertTitle:'Insert Table',insert:'Insert',catMath:'Math',catGreek:'Greek',catChem:'Chem',catAcad:'Academic',words:'words',chars:'chars',images:'images',pages:'pages',mathModalTitle:'Chemistry & Math Builder',chemModeTab:'⚗️ Chemistry',mathModeTab:'🧮 Math',chemHintTxt:'Type e.g. 2H2 + O2 -> 2H2O or Fe^2+ + 2OH^- <-> Fe(OH)2',mathHintTxt:'Tap buttons for fractions & roots:',mathCenter:'Centered Block',cancel:'Cancel',insertChemTxt:'Editable Chem Text',insertMath:'Insert Equation',pgModalTitle:'🔢 Auto Page Numbering',pgEnableLbl:'Enable Numbering',posBC:'Bottom Center',posBR:'Bottom Right',posBL:'Bottom Left',posTC:'Top Center',pgSkip1:'Skip Page 1',pgCountVisible:'Start at 1',pgCountPhys:'Physical #',pgPickPages:'Select Pages:',adModalTitle:'Unlock Pro Free for 2 Hours',adModalSub:'Watch a short ad to unlock all 5 Pro tools for 02:00:00:',perk1:'Auto Citations & Bibliography (APA / IEEE / MLA)',perk2:'Auto TOC & Academic Polish',perk3:'University Logo, Cover Frames & Watermark',perk4:'Study Flashcards Generator',perk5:'Password Lock Inside App & Export',adWaitLbl:'Showing Ad...',watchAdBtn:'Watch Ad & Unlock 2 Hours Free',citeTitle:'Citations Builder',fillSample:'⚡ Sample',insertCiteBtn:'✓ Insert Citation & Bibliography',tocTitle:'Auto TOC & Audit',genTocBtn:'📑 Insert TOC at Top',polishBtn:'✨ Clean & Polish',designTitle:'Logo, Cover & Watermark',uploadLogoBtn:'🏛️ Upload Logo',removeLogoBtn:'Remove Logo',covDefault:'Simple Header',covRoyal:'Royal Blue Cover',covGold:'Gold Academic Cover',covFullLbl:'Full Standalone Cover Page (for Print)',doneBtn:'Apply & Close ✓',flashTitle:'Study Flashcards',tapFlip:'Tap to flip',addCardLbl:'Add Card:',autoCardsBtn:'⚡ Smart Extract',addCardBtn:'+ Add Card',lockTitle:'Password Lock Research',lockNowBtn:'🔒 Lock Now (Requires password to view/edit)',removeLockBtn:'🔓 Remove Lock Permanently',exportLockedBtn:'💾 Export Encrypted (.locked.mihbara.json)',exportLockedHtmlBtn:'🌐 Export Password-Locked Webpage (.html)',lockedTitle:'This document is password-protected',lockedSub:'Enter password to view and edit',unlockBtn:'🔓 Unlock',exportModalTitle:'Export Research',expPdfDirect:'Direct PDF',expPdfDirectDesc:'With custom page numbers & cover.',expPdfNative:'Print PDF',expPdfNativeDesc:'Crisp selectable text.',expWord:'Word (.docx)',expWordDesc:'Simplified Arabic + images.',expHtml:'Web Page (.html)',expHtmlDesc:'Works offline.',expMd:'Markdown (.md)',expJson:'Project (.json)',expJsonDesc:'Auto-encrypted if locked.',figPlaceholder:'Caption...',pageBreakLabel:'Page Break',calloutDefault:'💡 Key Note: Write takeaway here.',adSlotHint:'📢 Ad Ready Slot — Watch an ad to unlock Pro 2h free!',toastProUnlocked:'🎉 Pro unlocked for 2 hours!'}
+  ar:{appName:'مِحْبَرَة برو',appSub:'منصة الأبحاث والملخصات للطلبة',proBtn:'أدوات برو (1 ساعة/ميزة)',proShort:'برو',importBtn:'📂 استيراد',heroTitle:'أهلاً بك في مساحة أبحاثك',heroSub:'اكتب بالعربية والإنجليزية، أضف الصور وحرّكها بحرية، اكتب الكيمياء والرياضيات، وافتح أدوات برو بالإعلانات!',apkBtn:'تحميل للأندرويد (APK)',resumeLast:'متابعة آخر بحث',startNewTitle:'✨ بدء بحث جديد',tplArName:'بحث علمي عربي',tplArSub:'غلاف، ملخص، نتائج',tplNotesName:'ملخص محاضرة',tplNotesSub:'نقاط وملاحظات',tplBlankName:'صفحة فارغة',tplBlankSub:'ابدأ من الصفر',savedDocsTitle:'📚 أبحاثي المحفوظة',openDoc:'فتح وتعديل',emptyDocs:'لا توجد أبحاث.',homeBtn:'الرئيسية',saved:'تم الحفظ',saving:'يحفظ...',myDocs:'أبحاثي',export:'تصدير',pNormal:'فقرة عادية',pH1:'عنوان H1',pH2:'عنوان H2',pH3:'عنوان H3',pQuote:'اقتباس',pCallout:'ملاحظة',pCode:'كود',imgBtn:'إضافة صورة',mathBtn:'معادلة',symBtn:'رموز',tblBtn:'جدول',pageNumsBtn:'الترقيم',pageBreakShort:'صفحة',proCite:'المراجع APA',proToc:'الفهرس والتدقيق',proDesign:'الشعار والغلاف',proFlash:'بطاقات الامتحان',proLock:'قفل البحث',lblTitle:'عنوان البحث',lblUni:'الجامعة / الكلية',lblAuthor:'اسم الطالب',lblCourse:'المادة / المشرف',lblDate:'التاريخ',dragMove:'✥ اسحب للتحريك',freeMove:'تحريك حر 📍',freeMoveOn:'تحريك حر ✓',alignC:'وسط',wrapR:'التفاف يمين',wrapL:'التفاف يسار',caption:'وصف',delete:'حذف',textColor:'لون النص',hiliteColor:'التظليل',tblInsertTitle:'إدراج جدول',insert:'إدراج',catMath:'رياضيات',catGreek:'يونانية',catChem:'كيمياء',catAcad:'أكاديمية',words:'كلمة',chars:'حرف',images:'صورة',pages:'صفحة',mathModalTitle:'منشئ الكيمياء والرياضيات',chemModeTab:'⚗️ كيمياء (سهل)',mathModeTab:'🧮 رياضيات',chemHintTxt:'اكتب مثل: 2H2 + O2 -> 2H2O أو Fe^2+ + 2OH^- <-> Fe(OH)2',mathHintTxt:'اضغط على الأزرار لكتابة الكسور والجذور:',mathCenter:'معادلة مستقلة بالمنتصف',cancel:'إلغاء',insertChemTxt:'نص كيميائي مرن',insertMath:'إدراج معادلة',pgModalTitle:'🔢 ترقيم الصفحات الآلي',pgEnableLbl:'تفعيل الترقيم',posBC:'أسفل الوسط',posBR:'أسفل اليمين',posBL:'أسفل اليسار',posTC:'أعلى الوسط',pgSkip1:'تخطي صفحة 1',pgCountVisible:'ابدأ العد من 1',pgCountPhys:'تسلسلي فعلي',pgPickPages:'اختر الصفحات:',adModalTitle:'افتح هذه الميزة لمدة 1 ساعة مجاناً',adModalSub:'شاهد إعلاناً واحداً لفتح الميزة المختارة فقط لمدة 01:00:00:',perk1:'المراجع والاقتباسات (APA / IEEE / MLA)',perk2:'الفهرس التلقائي + المدقق الأكاديمي',perk3:'شعار الجامعة + صفحة غلاف فاخرة + علامة مائية',perk4:'بطاقات المذاكرة للامتحان',perk5:'قفل وحماية البحث بكلمة مرور',adWaitLbl:'جاري عرض الإعلان...',watchAdBtn:'شاهد إعلان وافتح هذه الميزة (1 ساعة)',citeTitle:'صانع المراجع والاقتباسات',fillSample:'⚡ تعبئة مثال',insertCiteBtn:'✓ إدراج الاستشهاد وقائمة المراجع',tocTitle:'الفهرس التلقائي والمدقق',genTocBtn:'📑 إنشاء الفهرس بالأعلى',polishBtn:'✨ تنظيف وتنسيق البحث',designTitle:'الشعار والغلاف والعلامة المائية',uploadLogoBtn:'🏛️ رفع شعار الجامعة',removeLogoBtn:'حذف الشعار',covDefault:'غلاف عادي',covRoyal:'إطار ملكي أزرق فاخر',covGold:'إطار ذهبي جامعي فاخر',covFullLbl:'اجعل الغلاف صفحة مستقلة كاملة (للطباعة)',doneBtn:'تطبيق وإغلاق ✓',flashTitle:'بطاقات المذاكرة للامتحان',tapFlip:'اضغط لقلب البطاقة',addCardLbl:'إضافة بطاقة:',autoCardsBtn:'⚡ استخراج ذكي من البحث',addCardBtn:'+ إضافة بطاقة',lockTitle:'قفل وحماية البحث بكلمة مرور',lockNowBtn:'🔒 قفل البحث الآن (لا يفتح ولا يتعدل بدون كلمة سر)',removeLockBtn:'🔓 إزالة القفل نهائياً',exportLockedBtn:'💾 تصدير ملف مشروع مشفّر (.locked.mihbara.json)',exportLockedHtmlBtn:'🌐 تصدير صفحة ويب مقفولة بكلمة مرور (.html)',lockedTitle:'هذا البحث محمي بكلمة مرور',lockedSub:'أدخل كلمة المرور لعرض البحث والتعديل عليه',unlockBtn:'🔓 فتح البحث',exportModalTitle:'حفظ وتصدير البحث',expPdfDirect:'تنزيل PDF مباشر',expPdfDirectDesc:'تنزيل فوري مع الترقيم والغلاف.',expPdfNative:'PDF للطباعة',expPdfNativeDesc:'طباعة بنصوص واضحة.',expWord:'Word (.docx)',expWordDesc:'مع Simplified Arabic والصور.',expHtml:'صفحة ويب (.html)',expHtmlDesc:'تعمل بدون إنترنت.',expMd:'Markdown (.md)',expJson:'نسخة مشاركة (.json)',expJsonDesc:'تُشفّر تلقائياً إذا كان البحث مقفولاً.',figPlaceholder:'اكتب وصف الشكل...',pageBreakLabel:'فاصل صفحة',calloutDefault:'💡 ملاحظة هامة: اكتب فكرة رئيسية هنا.',adSlotHint:'📢 مساحة إعلانية جاهزة — شاهد إعلاناً لفتح أدوات برو ساعتين مجاناً!',toastProUnlocked:'🎉 تم فتح هذه الميزة لمدة ساعة واحدة!'},
+  en:{appName:'Mihbara Pro',appSub:'Academic Research Studio',proBtn:'Pro Tools (1h/each)',proShort:'Pro',importBtn:'📂 Import',heroTitle:'Welcome to Your Research Space',heroSub:'Write in Arabic & English, move images anywhere, Chemistry & Math, unlock Pro tools free via ads!',apkBtn:'Download Android (APK)',resumeLast:'Continue Last Research',startNewTitle:'✨ Start New',tplArName:'Arabic Research',tplArSub:'Cover, Abstract, Results',tplNotesName:'Lecture Notes',tplNotesSub:'Study highlights',tplBlankName:'Blank Page',tplBlankSub:'Start clean',savedDocsTitle:'📚 Saved Documents',openDoc:'Open & Edit',emptyDocs:'No documents found.',homeBtn:'Home',saved:'Saved',saving:'Saving...',myDocs:'My Docs',export:'Export',pNormal:'Paragraph',pH1:'Heading 1',pH2:'Heading 2',pH3:'Heading 3',pQuote:'Quote',pCallout:'Callout',pCode:'Code',imgBtn:'Add Image',mathBtn:'Formula',symBtn:'Symbols',tblBtn:'Table',pageNumsBtn:'Page #',pageBreakShort:'Page',proCite:'APA Citations',proToc:'Auto TOC & Polish',proDesign:'Logo & Cover',proFlash:'Flashcards',proLock:'Lock File',lblTitle:'Research Title',lblUni:'University / College',lblAuthor:'Student Name',lblCourse:'Course / Supervisor',lblDate:'Date',dragMove:'✥ Drag',freeMove:'Free Move 📍',freeMoveOn:'Free Move ✓',alignC:'Center',wrapR:'Wrap R',wrapL:'Wrap L',caption:'Caption',delete:'Delete',textColor:'Text Color',hiliteColor:'Highlight',tblInsertTitle:'Insert Table',insert:'Insert',catMath:'Math',catGreek:'Greek',catChem:'Chem',catAcad:'Academic',words:'words',chars:'chars',images:'images',pages:'pages',mathModalTitle:'Chemistry & Math Builder',chemModeTab:'⚗️ Chemistry',mathModeTab:'🧮 Math',chemHintTxt:'Type e.g. 2H2 + O2 -> 2H2O or Fe^2+ + 2OH^- <-> Fe(OH)2',mathHintTxt:'Tap buttons for fractions & roots:',mathCenter:'Centered Block',cancel:'Cancel',insertChemTxt:'Editable Chem Text',insertMath:'Insert Equation',pgModalTitle:'🔢 Auto Page Numbering',pgEnableLbl:'Enable Numbering',posBC:'Bottom Center',posBR:'Bottom Right',posBL:'Bottom Left',posTC:'Top Center',pgSkip1:'Skip Page 1',pgCountVisible:'Start at 1',pgCountPhys:'Physical #',pgPickPages:'Select Pages:',adModalTitle:'Unlock This Feature for 1 Hour',adModalSub:'Watch an ad to unlock the selected tool for 01:00:00:',perk1:'Auto Citations & Bibliography (APA / IEEE / MLA)',perk2:'Auto TOC & Academic Polish',perk3:'University Logo, Cover Frames & Watermark',perk4:'Study Flashcards Generator',perk5:'Password Lock Inside App & Export',adWaitLbl:'Showing Ad...',watchAdBtn:'Watch Ad & Unlock This Tool (1 Hour)',citeTitle:'Citations Builder',fillSample:'⚡ Sample',insertCiteBtn:'✓ Insert Citation & Bibliography',tocTitle:'Auto TOC & Audit',genTocBtn:'📑 Insert TOC at Top',polishBtn:'✨ Clean & Polish',designTitle:'Logo, Cover & Watermark',uploadLogoBtn:'🏛️ Upload Logo',removeLogoBtn:'Remove Logo',covDefault:'Simple Header',covRoyal:'Royal Blue Cover',covGold:'Gold Academic Cover',covFullLbl:'Full Standalone Cover Page (for Print)',doneBtn:'Apply & Close ✓',flashTitle:'Study Flashcards',tapFlip:'Tap to flip',addCardLbl:'Add Card:',autoCardsBtn:'⚡ Smart Extract',addCardBtn:'+ Add Card',lockTitle:'Password Lock Research',lockNowBtn:'🔒 Lock Now (Requires password to view/edit)',removeLockBtn:'🔓 Remove Lock Permanently',exportLockedBtn:'💾 Export Encrypted (.locked.mihbara.json)',exportLockedHtmlBtn:'🌐 Export Password-Locked Webpage (.html)',lockedTitle:'This document is password-protected',lockedSub:'Enter password to view and edit',unlockBtn:'🔓 Unlock',exportModalTitle:'Export Research',expPdfDirect:'Direct PDF',expPdfDirectDesc:'With custom page numbers & cover.',expPdfNative:'Print PDF',expPdfNativeDesc:'Crisp selectable text.',expWord:'Word (.docx)',expWordDesc:'Simplified Arabic + images.',expHtml:'Web Page (.html)',expHtmlDesc:'Works offline.',expMd:'Markdown (.md)',expJson:'Project (.json)',expJsonDesc:'Auto-encrypted if locked.',figPlaceholder:'Caption...',pageBreakLabel:'Page Break',calloutDefault:'💡 Key Note: Write takeaway here.',adSlotHint:'📢 Ad Ready Slot — Watch an ad to unlock Pro 2h free!',toastProUnlocked:'🎉 Feature unlocked for 1 hour!'}
 };
 const SYMBOLS={math:['±','×','÷','≠','≈','≡','≤','≥','∞','√','∑','∏','∫','∂','∆','∇','∈','∉','⊂','∪','∩','∅','∧','∨','⇒','⇔','∀','∃','∴','∵','∠','⊥','∥','≅','∝','°','′','″','%'],greek:['α','β','γ','δ','ε','ζ','η','θ','λ','μ','ν','π','ρ','σ','τ','φ','ψ','ω','Γ','Δ','Θ','Λ','Π','Σ','Φ','Ψ','Ω','Å','℃','µ','Ω'],chem:['→','←','↔','↑','↓','⇌','⇄','∆','⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹','⁺','⁻','₀','₁','₂','₃','₄','₅','₆','₇','₈','₉','H₂O','CO₂','H₂SO₄'],acad:['«','»','“','”','—','–','…','•','★','✓','✗','※','§','¶','©','®','™','❖','◆']};
 const TEMPLATES={
@@ -344,40 +350,68 @@ function xorEncrypt(str,pass){const b=new TextEncoder().encode(str),k=new TextEn
 function xorDecrypt(b64,pass){const bin=atob(b64),out=new Uint8Array(bin.length),k=new TextEncoder().encode(pass);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i)^k[i%k.length];return new TextDecoder().decode(out);}
 
 async function downloadAppApk(){
-  try{const r=await fetch('./mihbara.apk',{method:'HEAD'});if(r.ok){const a=document.createElement('a');a.href='./mihbara.apk';a.download='Mihbara-Pro.apk';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);return;}}catch{}
-  if(deferredInstallPrompt){deferredInstallPrompt.prompt();deferredInstallPrompt=null;return;}
-  alert(state.uiLang==='ar'?'لتثبيت التطبيق الآن على هاتفك:\nاضغط النقاط الثلاث (⋮) في كروم بالأعلى ثم اختر "تثبيت التطبيق" أو "الإضافة إلى الشاشة الرئيسية".\n(وبعد استخراج ملف APK من PWABuilder ورفعه سيعمل هذا الزر للتحميل المباشر!).':'Tap Chrome menu (⋮) -> Install app / Add to Home screen.');
+  if(window.MihbaraNativeAds){showToast(state.uiLang==='ar'?'أنت تستخدم تطبيق الأندرويد بالفعل ✓':'Already in Android App ✓');return;}
+  const url=AD_CONFIG.apkUrl||'https://github.com/wwwghlena9090-sketch/mihbara/releases/latest/download/mihbara.apk';
+  window.open(url,'_blank','noopener');
 }
 
-function getProUntil(){return+(localStorage.getItem('mihbara_pro_until')||0);}
-function isProUnlocked(){return getProUntil()>Date.now();}
+const PRO_CFG=[
+  {k:'cite',id:'btnProCitations',i18n:'proCite'},
+  {k:'toc',id:'btnProToc',i18n:'proToc'},
+  {k:'design',id:'btnProDesign',i18n:'proDesign'},
+  {k:'flash',id:'btnProFlashcards',i18n:'proFlash'},
+  {k:'lock',id:'btnProLock',i18n:'proLock'}
+];
+function getProMap(){try{return JSON.parse(localStorage.getItem('mihbara_pro_map')||'{}');}catch{return{};}}
+function isProUnlocked(k){const m=getProMap(),now=Date.now();if(k)return(m[k]||0)>now;return PRO_CFG.some(p=>(m[p.k]||0)>now);}
+function unlockProFeature(k){const m=getProMap();m[k||'cite']=Date.now()+3600*1000;localStorage.setItem('mihbara_pro_map',JSON.stringify(m));}
 function formatTimer(ms){const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sc).padStart(2,'0');}
 function updateProUI(){
-  const unl=isProUnlocked(),tStr=formatTimer(getProUntil()-Date.now());
-  ['homeProPill','btnProStatus'].forEach(id=>{const el=$(id);if(!el)return;el.classList.toggle('unlocked',unl);el.innerHTML=unl?('👑 <span>'+(state.uiLang==='ar'?'برو مفتوح: ':'Pro: ')+tStr+'</span>'):('🔒 <span>'+(id==='homeProPill'?I18N[state.uiLang].proBtn:I18N[state.uiLang].proShort)+'</span>');});
-  ['homeAdSlot','editorAdSlot'].forEach(id=>{const sl=$(id);if(!sl)return;if(unl){sl.classList.add('hidden');return;}sl.classList.remove('hidden');sl.innerHTML=AD_CONFIG.bannerHtml||('<span>'+I18N[state.uiLang].adSlotHint+'</span> <button type="button" class="mini-chip" onclick="openAdModal(null)">🎬 '+I18N[state.uiLang].proBtn+'</button>');});
+  const m=getProMap(),now=Date.now();let openCnt=0;
+  PRO_CFG.forEach(p=>{
+    const rem=(m[p.k]||0)-now,el=$(p.id);if(rem>0)openCnt++;
+    if(el){const sp=el.querySelector('span');const nm=I18N[state.uiLang][p.i18n]||p.k;el.innerHTML=(rem>0?'⏱ ':'👑 ')+'<span>'+nm+(rem>0?' ('+formatTimer(rem).slice(3)+')':'')+'</span>';el.style.borderColor=rem>0?'var(--ok)':'';}
+  });
+  ['homeProPill','btnProStatus'].forEach(id=>{const el=$(id);if(!el)return;el.classList.toggle('unlocked',openCnt>0);el.innerHTML=openCnt>0?('👑 <span>'+(state.uiLang==='ar'?'مفتوح ':'Open ')+openCnt+'/5</span>'):('🔒 <span>'+(id==='homeProPill'?I18N[state.uiLang].proBtn:I18N[state.uiLang].proShort)+'</span>');});
+  ['homeAdSlot','editorAdSlot'].forEach(id=>{const sl=$(id);if(!sl)return;if(window.MihbaraNativeAds){sl.classList.add('hidden');return;}sl.classList.remove('hidden');sl.innerHTML=AD_CONFIG.bannerHtml||('<span>'+I18N[state.uiLang].adSlotHint+'</span> <button type="button" class="mini-chip" onclick="openAdModal(\'cite\',null)">🎬 '+I18N[state.uiLang].proBtn+'</button>');});
 }
-function requirePro(cb){if(isProUnlocked()){cb();return;}openAdModal(cb);}
-function openAdModal(cb){
-  state.pendingProCb=cb||null;$('adCountdownArea').classList.add('hidden');$('btnWatchAdUnlock').disabled=false;
+function requirePro(key,cb){if(isProUnlocked(key)){cb();return;}openAdModal(key,cb);}
+function openAdModal(key,cb){
+  state.pendingProKey=key||'cite';state.pendingProCb=cb||null;$('adCountdownArea').classList.add('hidden');$('btnWatchAdUnlock').disabled=false;
   if(['localhost','127.0.0.1','[::1]','[::]',''].includes(location.hostname)||location.protocol==='file:')$('btnOwnerDevToggle').classList.remove('hidden');
   openModal('adUnlockModal');
 }
+window.onNativeRewardedSuccess=function(k){
+  state.adRunning=false;unlockProFeature(k||state.pendingProKey);closeModal('adUnlockModal');updateProUI();
+  showToast(I18N[state.uiLang].toastProUnlocked);const cb=state.pendingProCb;state.pendingProCb=null;if(cb)cb();
+};
+window.onNativeRewardedFallback=function(k){runWebAdCountdown(k||state.pendingProKey);};
+function runWebAdCountdown(key){
+  state.adRunning=true;$('btnWatchAdUnlock').disabled=true;$('adCountdownArea').classList.remove('hidden');
+  $('adModalSlot').innerHTML=AD_CONFIG.bannerHtml||('📢 '+I18N[state.uiLang].adSlotHint);
+  const total=AD_CONFIG.adWaitSeconds||8;let left=total;$('adSecLeft').textContent=left+'s';$('adProgressFill').style.width='0%';
+  const iv=setInterval(()=>{
+    left--;$('adSecLeft').textContent=Math.max(0,left)+'s';$('adProgressFill').style.width=Math.min(100,Math.round(((total-left)/total)*100))+'%';
+    if(left<=0){clearInterval(iv);window.onNativeRewardedSuccess(key);}
+  },1000);
+}
 function initAdSystem(){
-  $('homeProPill').onclick=()=>openAdModal(null);$('btnProStatus').onclick=()=>openAdModal(null);
+  $('homeProPill').onclick=()=>openAdModal('cite',null);$('btnProStatus').onclick=()=>openAdModal('cite',null);
   $('btnWatchAdUnlock').onclick=()=>{
-    if(state.adRunning)return;if(AD_CONFIG.directLinkUrl)window.open(AD_CONFIG.directLinkUrl,'_blank','noopener');
-    state.adRunning=true;$('btnWatchAdUnlock').disabled=true;$('adCountdownArea').classList.remove('hidden');
-    $('adModalSlot').innerHTML=AD_CONFIG.bannerHtml||('📢 '+I18N[state.uiLang].adSlotHint);
-    const total=AD_CONFIG.adWaitSeconds||8;let left=total;$('adSecLeft').textContent=left+'s';$('adProgressFill').style.width='0%';
-    const iv=setInterval(()=>{
-      left--;$('adSecLeft').textContent=Math.max(0,left)+'s';$('adProgressFill').style.width=Math.min(100,Math.round(((total-left)/total)*100))+'%';
-      if(left<=0){clearInterval(iv);state.adRunning=false;localStorage.setItem('mihbara_pro_until',String(Date.now()+AD_CONFIG.unlockHours*3600*1000));closeModal('adUnlockModal');updateProUI();showToast(I18N[state.uiLang].toastProUnlocked);const cb=state.pendingProCb;state.pendingProCb=null;if(cb)cb();}
-    },1000);
+    if(state.adRunning)return;const k=state.pendingProKey||'cite';
+    if(window.MihbaraNativeAds&&window.MihbaraNativeAds.showRewarded){state.adRunning=true;$('btnWatchAdUnlock').disabled=true;window.MihbaraNativeAds.showRewarded(k);return;}
+    if(AD_CONFIG.directLinkUrl)window.open(AD_CONFIG.directLinkUrl,'_blank','noopener');
+    runWebAdCountdown(k);
   };
-  $('btnOwnerDevToggle').onclick=()=>{if(isProUnlocked())localStorage.removeItem('mihbara_pro_until');else localStorage.setItem('mihbara_pro_until',String(Date.now()+AD_CONFIG.unlockHours*3600*1000));updateProUI();closeModal('adUnlockModal');if(isProUnlocked()&&state.pendingProCb){const cb=state.pendingProCb;state.pendingProCb=null;cb();}};
+  $('btnOwnerDevToggle').onclick=()=>{const k=state.pendingProKey||'cite',m=getProMap();if((m[k]||0)>Date.now()){delete m[k];localStorage.setItem('mihbara_pro_map',JSON.stringify(m));}else{unlockProFeature(k);}updateProUI();closeModal('adUnlockModal');if(isProUnlocked(k)&&state.pendingProCb){const cb=state.pendingProCb;state.pendingProCb=null;cb();}};
   updateProUI();setInterval(updateProUI,1000);
 }
+window.mihbaraHandleBack=function(){
+  const openModalEl=document.querySelector('.backdrop.show,.drawer-panel.show');
+  if(openModalEl){document.querySelectorAll('.backdrop,.drawer-backdrop,.drawer-panel').forEach(e=>e.classList.remove('show'));return'handled';}
+  if(!$('editorView').classList.contains('hidden')){showHome();return'handled';}
+  return'exit';
+};
 
 function uid(){return'doc_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);}
 function createDocObject(tplKey='blank'){const t=(TEMPLATES[tplKey]||TEMPLATES.blank)();return{id:uid(),title:t.title,meta:t.meta,showCover:t.showCover,html:t.html,pageNumCfg:defaultPgCfg(),coverStyle:'default',coverFull:false,coverLogo:'',watermark:'',citations:[],flashcards:[],locked:false,lockHash:'',lockedHtml:'',updatedAt:Date.now()};}
@@ -551,7 +585,7 @@ function updateStats(){const t=(editor.innerText||'').trim(),w=t?t.split(/\s+/).
 
 /* ===== 5 FIXED & UPGRADED PRO FEATURES ===== */
 function initProFeatures(){
-  $('btnProCitations').onclick=()=>requirePro(()=>{renderCiteList();openModal('citeModal');});
+  $('btnProCitations').onclick=()=>requirePro('cite',()=>{renderCiteList();openModal('citeModal');});
   $('btnCiteSample').onclick=()=>{$('citeAuthor').value=state.uiLang==='ar'?'د. محمد العامري':'Smith, J.';$('citeYear').value='2026';$('citeBookTitle').value=state.uiLang==='ar'?'منهجية البحث العلمي الحديث':'Modern Research Methodology';$('citePublisher').value=state.uiLang==='ar'?'دار المعرفة العلمية':'Academic Press';};
   $('citeStyle').onchange=()=>{updateBibSection();scheduleSave();};
   $('btnInsertCite').onclick=()=>{
@@ -565,11 +599,11 @@ function initProFeatures(){
     showToast(state.uiLang==='ar'?'✓ تم إدراج الاستشهاد وقائمة المراجع أسفل البحث':'✓ Citation & Bibliography added!');scheduleSave();
   };
 
-  $('btnProToc').onclick=()=>requirePro(()=>{renderAuditBox();openModal('tocModal');});
+  $('btnProToc').onclick=()=>requirePro('toc',()=>{renderAuditBox();openModal('tocModal');});
   $('btnGenToc').onclick=()=>{generateTocInEditor();closeModal('tocModal');};
   $('btnAutoPolish').onclick=()=>{polishEditorText();renderAuditBox();};
 
-  $('btnProDesign').onclick=()=>requirePro(()=>{
+  $('btnProDesign').onclick=()=>requirePro('design',()=>{
     const d=getActiveDoc();if(!d)return;
     if($('paperCoverCard').classList.contains('hidden')){$('paperCoverCard').classList.remove('hidden');d.showCover=true;updateCoverChipText(true);scheduleSave();}
     applyDesignUI(d);openModal('designModal');
@@ -582,7 +616,7 @@ function initProFeatures(){
   $('watermarkInput').oninput=e=>{const d=getActiveDoc();if(d){d.watermark=e.target.value;applyDesignUI(d);scheduleSave();}};
   $('btnApplyDesignDone').onclick=()=>{closeModal('designModal');window.scrollTo({top:0,behavior:'smooth'});};
 
-  $('btnProFlashcards').onclick=()=>requirePro(()=>{state.fcIndex=0;state.fcFlipped=false;renderFlashcardStage();openModal('flashcardsModal');});
+  $('btnProFlashcards').onclick=()=>requirePro('flash',()=>{state.fcIndex=0;state.fcFlipped=false;renderFlashcardStage();openModal('flashcardsModal');});
   $('flashcardStage').onclick=()=>{state.fcFlipped=!state.fcFlipped;renderFlashcardStage();};
   $('fcPrev').onclick=()=>{const c=getActiveDoc()?.flashcards||[];if(!c.length)return;state.fcIndex=(state.fcIndex-1+c.length)%c.length;state.fcFlipped=false;renderFlashcardStage();};
   $('fcNext').onclick=()=>{const c=getActiveDoc()?.flashcards||[];if(!c.length)return;state.fcIndex=(state.fcIndex+1)%c.length;state.fcFlipped=false;renderFlashcardStage();};
@@ -590,7 +624,7 @@ function initProFeatures(){
   $('btnAddFlashcard').onclick=()=>{const q=$('fcNewQ').value.trim(),a=$('fcNewA').value.trim(),d=getActiveDoc();if(!q||!a||!d){showToast('⚠️ اكتب السؤال والإجابة');return;}if(!d.flashcards)d.flashcards=[];d.flashcards.push({q,a});state.fcIndex=d.flashcards.length-1;state.fcFlipped=false;$('fcNewQ').value='';$('fcNewA').value='';renderFlashcardStage();scheduleSave();};
   $('btnAutoCards').onclick=()=>{autoExtractFlashcards();renderFlashcardStage();scheduleSave();};
 
-  $('btnProLock').onclick=()=>requirePro(()=>{updateLockModalUI();openModal('lockModal');});
+  $('btnProLock').onclick=()=>requirePro('lock',()=>{updateLockModalUI();openModal('lockModal');});
   $('btnLockInApp').onclick=async()=>{
     const pw=$('lockPassInput').value,doc=getActiveDoc();if(!doc)return;
     if(!pw){showToast(state.uiLang==='ar'?'⚠️ أدخل كلمة المرور أولاً':'⚠️ Enter password first');$('lockPassInput').focus();return;}
@@ -700,7 +734,7 @@ function buildPrintableHtmlFragment(){
   const cl=editor.cloneNode(true);cl.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));cl.querySelectorAll('figcaption').forEach(fc=>{if(!fc.textContent.trim())fc.remove();});
   return wm+cov+cl.innerHTML;
 }
-function exportNativePdf(){closeModal('exportModal');clearInspectors();$('printArea').innerHTML=buildPrintableHtmlFragment();setTimeout(()=>window.print(),180);}
+function exportNativePdf(){closeModal('exportModal');clearInspectors();$('printArea').innerHTML=buildPrintableHtmlFragment();setTimeout(()=>{if(window.MihbaraNativeAds&&window.MihbaraNativeAds.printPage)window.MihbaraNativeAds.printPage();else window.print();},200);}
 function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector('script[src="'+src+'"]'))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
 function renderPageNumImage(text,font){const c=document.createElement('canvas');c.width=420;c.height=64;const ctx=c.getContext('2d');ctx.fillStyle='#334155';ctx.font='bold 24px '+font;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,210,32);return c.toDataURL('image/png');}
 async function exportDirectPdf(){
@@ -750,7 +784,7 @@ function exportHtml(){closeModal('exportModal');const t=escapeHtml($('docTitleBa
 function exportMarkdown(){closeModal('exportModal');let md='# '+($('metaTitle').value.trim()||$('docTitleBar').value.trim())+'\n\n';const bt='\x60\x60\x60';for(const n of editor.childNodes){if(n.nodeType===1){if(n.tagName.startsWith('H'))md+='## '+n.innerText.trim()+'\n\n';else if(n.tagName==='PRE')md+=bt+'\n'+n.innerText+'\n'+bt+'\n\n';else if(n.innerText.trim())md+=n.innerText.trim()+'\n\n';}}triggerDownload(new Blob([md],{type:'text/markdown;charset=utf-8'}),sanitizeFilename($('docTitleBar').value)+'.md');showToast('✓ MD');}
 async function exportJson(){closeModal('exportModal');await saveNow();const doc=getActiveDoc();if(doc.locked){const pw=state.unlockedSession[doc.id]||prompt('Password:');if(!pw)return;const copy={...doc,html:editor.innerHTML};triggerDownload(new Blob([JSON.stringify({mihbaraLocked:true,title:doc.title,payload:xorEncrypt(JSON.stringify(copy),pw)},null,2)],{type:'application/json'}),sanitizeFilename(doc.title)+'.locked.mihbara.json');showToast('🔐 ✓');return;}triggerDownload(new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}),sanitizeFilename(doc.title)+'.mihbara.json');showToast('✓ JSON');}
 
-function triggerDownload(blob,fn){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u);},1500);}
+function triggerDownload(blob,fn){if(window.MihbaraNativeAds&&window.MihbaraNativeAds.saveFile){const rd=new FileReader();rd.onload=()=>window.MihbaraNativeAds.saveFile(String(rd.result||''),blob.type||'application/octet-stream',fn);rd.readAsDataURL(blob);return;}const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u);},1500);}
 function openModal(id){$(id).classList.add('show');}function closeModal(id){$(id).classList.remove('show');}
 function showBusy(t){$('busyText').textContent=t;$('busyModal').classList.add('show');}function hideBusy(){$('busyModal').classList.remove('show');}
 let toastT=null;function showToast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600);}
