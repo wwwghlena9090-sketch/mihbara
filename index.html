@@ -296,7 +296,7 @@ const AD_CONFIG={
   unlockHours:1,
   adWaitSeconds:8,
   directLinkUrl:'',  // ضع رابط Adsterra Direct Link للمتصفح هنا لاحقاً
-  bannerHtml:'',     // أو كود البانر الإعلاني للموقع
+  bannerHtml:'<div class="aads-wrap" style="width:100%;margin:auto;position:relative;z-index:5;"><iframe data-aa="2463889" src="https://acceptable.a-ads.com/2463889/?size=Adaptive&background_color=2857d2&title_color=0c0f0d&title_hover_color=000000&text_color=0ccd40&link_color=000000&link_hover_color=ffffff" style="border:0;padding:0;width:100%;max-width:728px;min-height:90px;height:auto;overflow:hidden;display:block;margin:auto;"></iframe></div>',
   apkUrl:'https://github.com/wwwghlena9090-sketch/mihbara/releases/latest/download/mihbara.apk'
 };
 const I18N={
@@ -358,7 +358,7 @@ function updateProUI(){
   const m=getProMap(),now=Date.now();let openCnt=0;
   PRO_CFG.forEach(p=>{const rem=(m[p.k]||0)-now,el=$(p.id);if(rem>0)openCnt++;if(el){const nm=I18N[state.uiLang][p.i18n]||p.k;el.innerHTML=(rem>0?'⏱ ':'👑 ')+'<span>'+nm+(rem>0?' ('+formatTimer(rem).slice(3)+')':'')+'</span>';el.style.borderColor=rem>0?'var(--ok)':'';}});
   ['homeProPill','btnProStatus'].forEach(id=>{const el=$(id);if(!el)return;el.classList.toggle('unlocked',openCnt>0);el.innerHTML=openCnt>0?('👑 <span>'+(state.uiLang==='ar'?'مفتوح ':'Open ')+openCnt+'/5</span>'):('🔒 <span>'+(id==='homeProPill'?I18N[state.uiLang].proBtn:I18N[state.uiLang].proShort)+'</span>');});
-  ['homeAdSlot','editorAdSlot'].forEach(id=>{const sl=$(id);if(!sl)return;if(window.MihbaraNativeAds){sl.classList.add('hidden');return;}sl.classList.remove('hidden');sl.innerHTML=AD_CONFIG.bannerHtml||('<span>'+I18N[state.uiLang].adSlotHint+'</span> <button type="button" class="mini-chip" onclick="openAdModal(\'cite\',null)">🎬 '+I18N[state.uiLang].proBtn+'</button>');});
+  ['homeAdSlot','editorAdSlot'].forEach(id=>{const sl=$(id);if(!sl)return;if(window.MihbaraNativeAds){sl.classList.add('hidden');return;}sl.classList.remove('hidden');if(!sl.dataset.adLoaded){sl.dataset.adLoaded='1';sl.innerHTML=AD_CONFIG.bannerHtml||('<span>'+I18N[state.uiLang].adSlotHint+'</span> <button type="button" class="mini-chip" onclick="openAdModal(\'cite\',null)">🎬 '+I18N[state.uiLang].proBtn+'</button>');}});
 }
 function requirePro(key,cb){if(isDocLocked()){showToast('🔒 '+(state.uiLang==='ar'?'افتح قفل البحث أولاً':'Unlock document first'));return;}if(isProUnlocked(key)){cb();return;}openAdModal(key,cb);}
 function openAdModal(key,cb){
@@ -369,7 +369,7 @@ function openAdModal(key,cb){
   openModal('adUnlockModal');
 }
 window.onNativeRewardedSuccess=function(k){state.adRunning=false;unlockProFeature(k||state.pendingProKey);closeModal('adUnlockModal');updateProUI();showToast(I18N[state.uiLang].toastProUnlocked);const cb=state.pendingProCb;state.pendingProCb=null;if(cb)cb();};
-window.onNativeRewardedFallback=function(k){$('adModalSlot').innerHTML='<span>📢 '+(state.uiLang==='ar'?'جاري تهيئة الإعلان وتفعيل الميزة لك...':'Preparing feature...')+'</span>';runWebAdCountdown(k||state.pendingProKey,true);};
+window.onNativeRewardedFallback=function(k){$('adModalSlot').innerHTML=AD_CONFIG.bannerHtml||('<span>📢 '+(state.uiLang==='ar'?'جاري تهيئة الإعلان وتفعيل الميزة لك...':'Preparing feature...')+'</span>');runWebAdCountdown(k||state.pendingProKey,true);};
 function runWebAdCountdown(key,keepMsg){
   state.adRunning=true;$('btnWatchAdUnlock').disabled=true;$('adCountdownArea').classList.remove('hidden');
   if(!keepMsg)$('adModalSlot').innerHTML=AD_CONFIG.bannerHtml||('📢 '+I18N[state.uiLang].adSlotHint);
