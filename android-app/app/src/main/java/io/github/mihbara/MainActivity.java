@@ -37,6 +37,11 @@ public class MainActivity extends Activity {
   private ValueCallback<Uri[]> fileCallback;
   private static final int FILE_REQ = 1001;
 
+  private StartAppAd preloadedRewarded;
+  private StartAppAd preloadedInter;
+  private volatile boolean rewardedReady = false;
+  private volatile boolean interReady = false;
+
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
@@ -49,6 +54,8 @@ public class MainActivity extends Activity {
     ws.setDomStorageEnabled(true);
     ws.setDatabaseEnabled(true);
     ws.setAllowFileAccess(true);
+    ws.setCacheMode(WebSettings.LOAD_NO_CACHE);
+    webView.clearCache(true);
     webView.addJavascriptInterface(new NativeBridge(), "MihbaraNativeAds");
 
     webView.setWebViewClient(new WebViewClient() {
@@ -72,7 +79,39 @@ public class MainActivity extends Activity {
       }
     });
 
+    preloadAds();
     webView.loadUrl(APP_URL);
+  }
+
+  private void preloadAds() {
+    rewardedReady = false;
+    preloadedRewarded = new StartAppAd(this);
+    preloadedRewarded.loadAd(StartAppAd.AdMode.REWARDED_VIDEO, new AdEventListener() {
+      @Override public void onReceiveAd(Ad ad) { rewardedReady = true; }
+      @Override public void onFailedToReceiveAd(Ad ad) { rewardedReady = false; }
+    });
+
+    interReady = false;
+    preloadedInter = new StartAppAd(this);
+    preloadedInter.loadAd(StartAppAd.AdMode.AUTOMATIC, new AdEventListener() {
+      @Override public void onReceiveAd(Ad ad) { interReady = true; }
+      @Override public void onFailedToReceiveAd(Ad ad) { interReady = false; }
+    });
+  }
+
+  private void notifySuccess(final String key) {
+    runOnUiThread(() -> {
+      webView.evaluateJavascript("window.onNativeRewardedSuccess && window.onNativeRewardedSuccess('" + key + "');", null);
+      preloadAds();
+    });
+  }
+
+  private void notifyFallback(final String key, final String msg) {
+    final String safeMsg = (msg == null ? "NO_FILL" : msg).replaceAll("[^a-zA-Z0-9_ :.-]", "");
+    runOnUiThread(() -> {
+      webView.evaluateJavascript("window.onNativeRewardedFallback && window.onNativeRewardedFallback('" + key + "','" + safeMsg + "');", null);
+      preloadAds();
+    });
   }
 
   @Override
@@ -108,33 +147,48 @@ public class MainActivity extends Activity {
     public void showRewarded(final String key) {
       final String safe = key == null ? "cite" : key.replaceAll("[^a-zA-Z0-9_]", "");
       runOnUiThread(() -> {
-        final StartAppAd videoAd = new StartAppAd(MainActivity.this);
-        videoAd.setVideoListener(new VideoListener() {
-          @Override public void onVideoCompleted() {
-            runOnUiThread(() -> webView.evaluateJavascript("window.onNativeRewardedSuccess && window.onNativeRewardedSuccess('" + safe + "');", null));
-          }
-        });
-        videoAd.loadAd(StartAppAd.AdMode.REWARDED_VIDEO, new AdEventListener() {
-          @Override public void onReceiveAd(Ad a) { videoAd.showAd(); }
-          @Override public void onFailedToReceiveAd(Ad a) {
-            final StartAppAd fullAd = new StartAppAd(MainActivity.this);
-            fullAd.loadAd(StartAppAd.AdMode.AUTOMATIC, new AdEventListener() {
-              @Override public void onReceiveAd(Ad b) {
-                fullAd.showAd(new AdDisplayListener() {
-                  @Override public void adHidden(Ad c) {
-                    runOnUiThread(() -> webView.evaluateJavascript("window.onNativeRewardedSuccess && window.onNativeRewardedSuccess('" + safe + "');", null));
-                  }
-                  @Override public void adDisplayed(Ad c) {}
-                  @Override public void adClicked(Ad c) {}
-                  @Override public void adNotDisplayed(Ad c) {
-                    runOnUiThread(() -> webView.evaluateJavascript("window.onNativeRewardedFallback && window.onNativeRewardedFallback('" + safe + "');", null));
-                  }
-                });
-              }
-              @Override public void onFailedToReceiveAd(Ad b) {
-                runOnUiThread(() -> webView.evaluateJavascript("window.onNativeRewardedFallback && window.onNativeRewardedFallback('" + safe + "');", null));
-              }
+        if (rewardedReady && preloadedRewarded != null) {
+          rewardedReady = false;
+          final boolean[] completed = {false};
+          preloadedRewarded.setVideoListener(new VideoListener() {
+            @Override public void onVideoCompleted() { completed[0] = true; notifySuccess(safe); }
+          });
+          boolean shown = preloadedRewarded.showAd(new AdDisplayListener() {
+            @Override public void adHidden(Ad ad) { if (!completed[0]) notifyFallback(safe, "ClosedEarly"); }
+            @Override public void adDisplayed(Ad ad) {}
+            @Override public void adClicked(Ad ad) {}
+            @Override public void adNotDisplayed(Ad ad) { notifyFallback(safe, "NotDisplayed"); }
+          });
+          if (!shown) notifyFallback(safe, "ShowFalse");
+          return;
+        }
+
+        if (interReady && preloadedInter != null) {
+          interReady = false;
+          boolean shown = preloadedInter.showAd(new AdDisplayListener() {
+            @Override public void adHidden(Ad ad) { notifySuccess(safe); }
+            @Override public void adDisplayed(Ad ad) {}
+            @Override public void adClicked(Ad ad) {}
+            @Override public void adNotDisplayed(Ad ad) { notifyFallback(safe, "NotDisplayed"); }
+          });
+          if (!shown) notifyFallback(safe, "ShowFalse");
+          return;
+        }
+
+        final StartAppAd liveAd = new StartAppAd(MainActivity.this);
+        liveAd.loadAd(StartAppAd.AdMode.AUTOMATIC, new AdEventListener() {
+          @Override public void onReceiveAd(Ad ad) {
+            boolean shown = liveAd.showAd(new AdDisplayListener() {
+              @Override public void adHidden(Ad a) { notifySuccess(safe); }
+              @Override public void adDisplayed(Ad a) {}
+              @Override public void adClicked(Ad a) {}
+              @Override public void adNotDisplayed(Ad a) { notifyFallback(safe, "NotDisplayed"); }
             });
+            if (!shown) notifyFallback(safe, "ShowFalse");
+          }
+          @Override public void onFailedToReceiveAd(Ad ad) {
+            String err = (ad != null && ad.getErrorMessage() != null) ? ad.getErrorMessage() : "NO_FILL";
+            notifyFallback(safe, err);
           }
         });
       });
