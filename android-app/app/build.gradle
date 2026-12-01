@@ -1,13 +1,13 @@
 plugins { id 'com.android.application' }
 android {
-  namespace 'io.github.mihbara'
+  namespace 'io.github.wwwghlena9090.mihbara'
   compileSdk 36
   defaultConfig {
-    applicationId "io.github.mihbara"
+    applicationId "io.github.wwwghlena9090.mihbara"
     minSdk 23
     targetSdk 34
-    versionCode 4
-    versionName "4.0"
+    versionCode 5
+    versionName "5.0"
   }
   signingConfigs {
     release {

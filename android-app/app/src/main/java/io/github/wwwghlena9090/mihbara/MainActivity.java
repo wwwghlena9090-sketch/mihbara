@@ -1,4 +1,4 @@
-package io.github.mihbara;
+package io.github.wwwghlena9090.mihbara;
 
 import android.app.Activity;
 import android.content.ContentValues;
