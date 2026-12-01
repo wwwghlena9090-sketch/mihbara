@@ -6,13 +6,28 @@ android {
     applicationId "io.github.mihbara"
     minSdk 23
     targetSdk 34
-    versionCode 2
-    versionName "2.0"
+    versionCode 3
+    versionName "3.0"
   }
-  buildTypes { release { minifyEnabled false } }
+  signingConfigs {
+    release {
+      storeFile file("../release.jks")
+      storePassword "mihbara123"
+      keyAlias "mihbara"
+      keyPassword "mihbara123"
+    }
+  }
+  buildTypes {
+    release {
+      minifyEnabled false
+      signingConfig signingConfigs.release
+    }
+  }
   compileOptions {
     sourceCompatibility JavaVersion.VERSION_17
     targetCompatibility JavaVersion.VERSION_17
   }
 }
-dependencies { implementation 'com.startapp:inapp-sdk:5.4.0' }
+dependencies {
+  implementation 'com.startapp:inapp-sdk:5.+'
+}

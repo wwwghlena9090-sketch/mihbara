@@ -13,7 +13,6 @@ import android.print.PrintDocumentAdapter;
 import android.print.PrintManager;
 import android.provider.MediaStore;
 import android.util.Base64;
-import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -21,11 +20,11 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.widget.LinearLayout;
 import android.widget.Toast;
-import com.startapp.sdk.ads.banner.Banner;
 import com.startapp.sdk.adsbase.Ad;
 import com.startapp.sdk.adsbase.StartAppAd;
+import com.startapp.sdk.adsbase.StartAppSDK;
+import com.startapp.sdk.adsbase.adlisteners.AdDisplayListener;
 import com.startapp.sdk.adsbase.adlisteners.AdEventListener;
 import com.startapp.sdk.adsbase.adlisteners.VideoListener;
 import java.io.File;
@@ -41,12 +40,10 @@ public class MainActivity extends Activity {
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    StartAppAd.disableSplash();
-    LinearLayout root = new LinearLayout(this);
-    root.setOrientation(LinearLayout.VERTICAL);
+    StartAppSDK.initParams(this, "210612987").setReturnAdsEnabled(false).init();
+    setContentView(R.layout.activity_main);
 
-    webView = new WebView(this);
-    LinearLayout.LayoutParams wvP = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
+    webView = findViewById(R.id.webView);
     WebSettings ws = webView.getSettings();
     ws.setJavaScriptEnabled(true);
     ws.setDomStorageEnabled(true);
@@ -75,10 +72,6 @@ public class MainActivity extends Activity {
       }
     });
 
-    root.addView(webView, wvP);
-    Banner banner = new Banner(this);
-    root.addView(banner, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-    setContentView(root);
     webView.loadUrl(APP_URL);
   }
 
@@ -115,16 +108,33 @@ public class MainActivity extends Activity {
     public void showRewarded(final String key) {
       final String safe = key == null ? "cite" : key.replaceAll("[^a-zA-Z0-9_]", "");
       runOnUiThread(() -> {
-        final StartAppAd ad = new StartAppAd(MainActivity.this);
-        ad.setVideoListener(new VideoListener() {
+        final StartAppAd videoAd = new StartAppAd(MainActivity.this);
+        videoAd.setVideoListener(new VideoListener() {
           @Override public void onVideoCompleted() {
             runOnUiThread(() -> webView.evaluateJavascript("window.onNativeRewardedSuccess && window.onNativeRewardedSuccess('" + safe + "');", null));
           }
         });
-        ad.loadAd(StartAppAd.AdMode.REWARDED_VIDEO, new AdEventListener() {
-          @Override public void onReceiveAd(Ad a) { ad.showAd(); }
+        videoAd.loadAd(StartAppAd.AdMode.REWARDED_VIDEO, new AdEventListener() {
+          @Override public void onReceiveAd(Ad a) { videoAd.showAd(); }
           @Override public void onFailedToReceiveAd(Ad a) {
-            runOnUiThread(() -> webView.evaluateJavascript("window.onNativeRewardedFallback && window.onNativeRewardedFallback('" + safe + "');", null));
+            final StartAppAd fullAd = new StartAppAd(MainActivity.this);
+            fullAd.loadAd(StartAppAd.AdMode.AUTOMATIC, new AdEventListener() {
+              @Override public void onReceiveAd(Ad b) {
+                fullAd.showAd(new AdDisplayListener() {
+                  @Override public void adHidden(Ad c) {
+                    runOnUiThread(() -> webView.evaluateJavascript("window.onNativeRewardedSuccess && window.onNativeRewardedSuccess('" + safe + "');", null));
+                  }
+                  @Override public void adDisplayed(Ad c) {}
+                  @Override public void adClicked(Ad c) {}
+                  @Override public void adNotDisplayed(Ad c) {
+                    runOnUiThread(() -> webView.evaluateJavascript("window.onNativeRewardedFallback && window.onNativeRewardedFallback('" + safe + "');", null));
+                  }
+                });
+              }
+              @Override public void onFailedToReceiveAd(Ad b) {
+                runOnUiThread(() -> webView.evaluateJavascript("window.onNativeRewardedFallback && window.onNativeRewardedFallback('" + safe + "');", null));
+              }
+            });
           }
         });
       });
@@ -159,7 +169,7 @@ public class MainActivity extends Activity {
           File out = new File(dir, filename);
           try (FileOutputStream fos = new FileOutputStream(out)) { fos.write(bytes); }
         }
-        runOnUiThread(() -> Toast.makeText(MainActivity.this, "تم حفظ: " + filename, Toast.LENGTH_LONG).show());
+        runOnUiThread(() -> Toast.makeText(MainActivity.this, "تم الحفظ في التنزيلات: " + filename, Toast.LENGTH_LONG).show());
       } catch (Exception e) {
         runOnUiThread(() -> Toast.makeText(MainActivity.this, "خطأ بالحفظ", Toast.LENGTH_SHORT).show());
       }
