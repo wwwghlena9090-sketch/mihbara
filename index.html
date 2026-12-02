@@ -860,6 +860,8 @@ function applyDesignUI(doc){
 function extractLinesFromEditor(){
   const cl=editor.cloneNode(true);
   cl.querySelectorAll('.toc-box,.bib-box,.page-break').forEach(x=>x.remove());
+  cl.querySelectorAll('ul').forEach(ul=>ul.querySelectorAll(':scope > li').forEach(li=>li.prepend(document.createTextNode('• '))));
+  cl.querySelectorAll('ol').forEach(ol=>ol.querySelectorAll(':scope > li').forEach((li,idx)=>li.prepend(document.createTextNode((idx+1)+'. '))));
   cl.querySelectorAll('br').forEach(br=>br.replaceWith(document.createTextNode('\n')));
   cl.querySelectorAll('p,div,h1,h2,h3,h4,li,blockquote,tr').forEach(el=>{
     el.prepend(document.createTextNode('\n'));
@@ -873,59 +875,81 @@ function autoExtractFlashcards(){
   const before=d.flashcards.length;
   const addC=(q,a,type)=>{q=(q||'').trim();a=(a||'').trim();if(q&&a&&!d.flashcards.some(x=>x.q===q))d.flashcards.push({q,a,type:type||'qa'});};
   const lines=extractLinesFromEditor();
-  const isWhy=s=>/^(?:علل|فسّر|فسر|لماذا)\b/i.test(s)||/^(?:Why|Explain|Give reason|State why)\b/i.test(s);
-  const isCmp=s=>/^(?:قارن بين|ما الفرق بين|الفرق بين|أوجه الاختلاف بين|قارن)\b/i.test(s)||/^(?:Compare between|Compare and contrast|Compare|Difference between|Contrast)\b/i.test(s);
-  const isBlank=s=>/\.{3,}|_{3,}|\[[\s._]*\]/.test(s);
+  const isWhy=s=>/^(?:علل|فسّر|فسر|لماذا)(?:\s|[:：؟?]|$)/.test(s)||/^(?:Why|Explain|Give reason|State why)(?:\s|[:：?]|$)/i.test(s);
+  const isCmp=s=>/^(?:قارن بين|ما الفرق بين|الفرق بين|أوجه الاختلاف بين|المقارنة بين|قارن)(?:\s|[:：]|$)/.test(s)||/^(?:Compare between|Compare and contrast|Compare|Difference between|Differences between|Contrast)(?:\s|[:：]|$)/i.test(s);
+  const isBlank=s=>/\.{3,}|_{3,}|\u2026|\[[\s._]*\]/.test(s);
   const isQ=s=>/^(?:س|سؤال)\s*[:：]/i.test(s)||/^(?:Q|Question)\s*[:：]/i.test(s)||s.endsWith('؟')||s.endsWith('?');
-  const isAnsPrefix=s=>/^(?:ج|الجواب|الإجابة|الاجابة|لأن|Answer|A|Because)\s*[:：]?/i.test(s);
+  const isDefStart=s=>/^(?:عرّ?ف|Define)(?:\s|[:：]|$)/i.test(s);
+  const isAnsPrefix=s=>/^(?:ج|الجواب|الإجابة|الاجابة|لأن|Answer|A|Because)(?:\s|[:：]|$)/i.test(s);
   const stripAns=s=>s.replace(/^(?:ج|الجواب|الإجابة|الاجابة|Answer|A)\s*[:：]\s*/i,'').trim();
   const isNumOrBullet=s=>/^(?:\d+|[١-٩]+)\s*[.\-\)]|^[\-•*●▪]\s+/.test(s);
-  const isAnyNewPrompt=s=>isWhy(s)||isCmp(s)||isQ(s)||isBlank(s)||/^(?:عرّ?ف|Define)\s*[:：]/i.test(s);
+  const isAnyNewPrompt=s=>isWhy(s)||isCmp(s)||isQ(s)||isBlank(s)||isDefStart(s);
 
   for(let i=0;i<lines.length;i++){
     const ln=lines[i];
+    // 1. Comparison (AR & EN) -> gather all bullet/numbered points below
     if(isCmp(ln)){
       const pts=[];let j=i+1;
-      while(j<lines.length&&pts.length<8){
+      while(j<lines.length&&pts.length<12){
         const nl=lines[j];
         if(isAnyNewPrompt(nl)&&!isNumOrBullet(nl))break;
-        if(isNumOrBullet(nl)||pts.length===0||nl.length<120){pts.push(nl);j++;if(!isNumOrBullet(nl)&&pts.length>=2)break;}else break;
+        if(isNumOrBullet(nl)||pts.length===0||nl.length<130){
+          pts.push(nl);j++;
+          if(!isNumOrBullet(nl)&&pts.length>=2&&lines[j]&&!isNumOrBullet(lines[j]))break;
+        }else break;
       }
       if(pts.length){addC(ln,pts.join('\n'),'compare');i=j-1;continue;}
     }
+    // 2. Why / Explain (AR & EN)
     if(isWhy(ln)){
       const same=ln.split(/(?:ج:|الجواب:|Answer:|A:)/i);
       if(same.length>=2&&same[1].trim()){addC(same[0].trim(),same.slice(1).join(' ').trim(),'why');continue;}
       const nx=lines[i+1];
       if(nx&&(!isAnyNewPrompt(nx)||isAnsPrefix(nx))){addC(ln,stripAns(nx),'why');i++;continue;}
     }
+    // 3. Fill in the blank (AR & EN) + extract answer inside (...)
     if(isBlank(ln)){
-      let ans=state.uiLang==='ar'?'راجع الملخص لإكمال الفراغ':'Check notes for blank';
-      const nx=lines[i+1];
-      if(nx&&isAnsPrefix(nx)){ans=stripAns(nx);i++;}
-      else if(/\(([^)]{1,60})\)\s*$/.test(ln)){ans=ln.match(/\(([^)]{1,60})\)\s*$/)[1];}
-      addC(ln,ans,'blank');continue;
+      let qTxt=ln,ans=state.uiLang==='ar'?'راجع الملخص لإكمال الفراغ':'Check notes for blank';
+      const parenEnd=ln.match(/\(([^()]{1,90})\)\s*([.،؟?!]?)\s*$/);
+      if(parenEnd){
+        ans=parenEnd[1].trim();
+        qTxt=ln.replace(/\s*\([^()]{1,90}\)\s*([.،؟?!]?)\s*$/,'$1').trim();
+      }else{
+        const inlineP=Array.from(ln.matchAll(/(?:\.{3,}|_{3,}|\u2026)\s*\(([^()]{1,60})\)/g));
+        if(inlineP.length){
+          ans=inlineP.map(x=>x[1].trim()).join(' ، ');
+          qTxt=ln.replace(/(\.{3,}|_{3,}|\u2026)\s*\([^()]{1,60}\)/g,'$1').trim();
+        }else if(lines[i+1]&&isAnsPrefix(lines[i+1])){
+          ans=stripAns(lines[i+1]);i++;
+        }
+      }
+      addC(qTxt,ans,'blank');continue;
     }
+    // 4. Definitions (AR & EN) - fixed Arabic boundary without \b!
     let m;
     if((m=ln.match(/^عرّ?ف\s*[:：]?\s*(.+)/))){
-      const parts=m[1].split(/[:：\-]/);
+      const parts=m[1].split(/[:：\-—]/);
       if(parts.length>=2&&parts[1].trim()){addC('عرّف: '+parts[0].trim(),parts.slice(1).join(':').trim(),'def');continue;}
       if(lines[i+1]&&!isAnyNewPrompt(lines[i+1])){addC('عرّف: '+m[1].trim(),stripAns(lines[i+1]),'def');i++;continue;}
     }
     if((m=ln.match(/^Define\s*[:：]?\s*(.+)/i))){
-      const parts=m[1].split(/[:：\-]/);
+      const parts=m[1].split(/[:：\-—]/);
       if(parts.length>=2&&parts[1].trim()){addC('Define: '+parts[0].trim(),parts.slice(1).join(':').trim(),'def');continue;}
       if(lines[i+1]&&!isAnyNewPrompt(lines[i+1])){addC('Define: '+m[1].trim(),stripAns(lines[i+1]),'def');i++;continue;}
     }
-    if((m=ln.match(/^([^:：\-]{2,45})\s*[:：\-]\s*(هو|هي|يُعرف|يعرف|تُعرف|تعرف|عبارة عن|عملية|جهاز|مادة|مركب|ظاهرة|قانون|مفهوم|أحد|إحدى|تسمى|يسمى)\b(.+)/))){
-      addC('عرّف: '+m[1].trim(),(m[2]+m[3]).trim(),'def');continue;
+    if((m=ln.match(/^([^:：\n]{2,55})\s*[:：]\s*((?:هو|هي|يُعرف|يعرف|تُعرف|تعرف|عبارة عن|عملية|جهاز|مادة|مركب|ظاهرة|قانون|مفهوم|أحد|إحدى|تسمى|يسمى|نوع من|حالة)(?:\s|$).*)/))){
+      addC('عرّف: '+m[1].trim(),m[2].trim(),'def');continue;
     }
-    if((m=ln.match(/^([A-Za-z0-9\s()\-]{2,45})\s*[:：\-]\s*((?:is|are|refers to|means|defined as|the process|a type|an organelle)\b.+)/i))){
+    if((m=ln.match(/^([^\-—\n]{2,45})\s*[\-—]\s*((?:هو|هي|يُعرف|يعرف|تُعرف|تعرف|عبارة عن)(?:\s|$).*)/))){
+      addC('عرّف: '+m[1].trim(),m[2].trim(),'def');continue;
+    }
+    if((m=ln.match(/^([A-Za-z0-9\s()\-]{2,55})\s*[:：]\s*((?:is|are|was|were|refers to|means|defined as|represents|denotes|the process|a type|an organelle)\b.+)/i))){
       addC('Define: '+m[1].trim(),m[2].trim(),'def');continue;
     }
     if((m=ln.match(/^([A-Z][A-Za-z0-9\s\-]{1,36})\s+(is defined as|refers to|means)\s+(.+)/))){
       addC('Define: '+m[1].trim(),(m[2]+' '+m[3]).trim(),'def');continue;
     }
+    // 5. Q&A (AR & EN)
     if(isQ(ln)){
       const same=ln.split(/(?:ج:|الجواب:|الإجابة:|Answer:|A:)/i);
       if(same.length>=2&&same[1].trim()){addC(same[0].trim(),same.slice(1).join(' ').trim(),'qa');continue;}
